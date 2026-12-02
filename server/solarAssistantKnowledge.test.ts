@@ -3,8 +3,39 @@ import {
   enforceGrounding,
   humanHandoffAnswer,
   serviceGuidance,
+  rewardsSummary,
 } from "./solarAssistantKnowledge";
 describe("website answers and human handoff", () => {
+  it("allows the exact sourced reward choice without allowing prices or changed qualification", () => {
+    const reward = {
+      answer: rewardsSummary,
+      offerCallback: false,
+      answerBasis: "website",
+      sourceIds: ["power_rewards"],
+    };
+    expect(
+      enforceGrounding(reward, "How much is the referral reward?").answer
+    ).toBe(rewardsSummary);
+    const variation =
+      "When you reach 12 available points, you can choose either an eligible Tesla Powerwall 3 Expansion with standard installation, or $6,000 cash.";
+    expect(
+      enforceGrounding({ ...reward, answer: variation }, "How does it work?")
+        .answer
+    ).toBe(variation);
+    for (const answer of [
+      rewardsSummary + " The battery costs $6,000.",
+      rewardsSummary.replace("12 available points", "one referral"),
+      rewardsSummary.replace("$6,000", "$9,000"),
+    ]) {
+      expect(
+        enforceGrounding({ ...reward, answer }, "What do I earn?").answer
+      ).toBe(humanHandoffAnswer);
+    }
+    expect(
+      enforceGrounding({ ...reward, sourceIds: ["battery"] }, "What do I earn?")
+        .answer
+    ).toBe(humanHandoffAnswer);
+  });
   const basic = {
     answer:
       "A battery stores energy for later use. What would you like to back up?",

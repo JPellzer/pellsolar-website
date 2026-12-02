@@ -111,6 +111,11 @@ const pageMeta: Record<string, Pick<SeoMeta, "title" | "description" | "canonica
       "Upload a utility bill or energy-use file so Pell Solar can prepare a more accurate solar and battery estimate for your home.",
     canonicalPath: "/upload-bill",
   },
+  "/power-rewards": {
+    title: "Pell Power Rewards | Battery Expansion or $6,000",
+    description: "Refer solar, battery or eligible expansion projects. Earn 12 points toward an eligible Tesla Powerwall 3 Expansion installation or $6,000 cash. Check availability and track your referrals online.",
+    canonicalPath: "/power-rewards",
+  },
   "/referral-program": {
     title: "Pell Solar Referral Program | Earn Referral Rewards",
     description:
@@ -277,7 +282,7 @@ export function getSeoMeta(urlOrPath: string): SeoMeta {
   }
 
   const canonicalAliases: Record<string, string> = {
-    "/refer": "/referral-program",
+    "/refer": "/power-rewards",
     "/upload-your-bill": "/upload-bill",
     "/solar-california": "/california",
     "/solar-idaho": "/idaho",
