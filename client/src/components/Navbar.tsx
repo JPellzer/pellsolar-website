@@ -4,7 +4,7 @@ import { Menu, X, ChevronDown, Upload } from "lucide-react";
 
 const LOGO = "/manus-storage/pell-logo-yellow_77e86543.png";
 const REFERRAL_APP_URL = "https://pellsolar-crm-prod.onrender.com/app";
-const REFERRAL_PAGE = "/referral-program";
+const REFERRAL_PAGE = "/power-rewards";
 
 // Dropdown items matching pellsolar.com exactly
 const SERVICES_ITEMS = [
@@ -21,7 +21,7 @@ const ABOUT_ITEMS = [
   { label: "About Us", href: "/about" },
   { label: "Portfolio", href: "/our-work" },
   { label: "Customer Reviews", href: "/reviews" },
-  { label: "Refer a Friend", href: "/refer" },
+  { label: "Power Rewards", href: "/power-rewards" },
 ];
 
 const LOCATIONS_ITEMS = [

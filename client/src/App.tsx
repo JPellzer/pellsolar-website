@@ -114,6 +114,7 @@ export default function App() {
         <Route path="/get-quote/details" component={QuotePage} />
         <Route path="/referral-program" component={ReferralProgram} />
         <Route path="/refer" component={ReferralProgram} />
+        <Route path="/power-rewards" component={ReferralProgram} />
         <Route path="/about" component={AboutUs} />
         <Route path="/reviews" component={Reviews} />
         <Route path="/schedule" component={ScheduleCall} />

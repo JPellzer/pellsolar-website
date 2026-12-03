@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
+import { PowerRewardsAnnouncement, PowerRewardsHomeLink } from "@/components/PowerRewards";
 import FinancingOptions from "@/components/FinancingOptions";
 import Footer from "@/components/Footer";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { LiveReviewLinks } from "@/components/LiveReviewLinks";
 
-const REFERRAL_QR_IMG = "/manus-storage/pell-solar-referral-qr_b0d91c44.png";
-const REFERRAL_APP_URL = "https://pellsolar-crm-prod.onrender.com/app";
 
 const HERO_IMG = "/manus-storage/solar-home-main-v2_0ad97127.jpg";
 const SOLAR_PANELS_IMG = "/manus-storage/california-home_f656624c.jpg";
@@ -32,7 +31,7 @@ function RenterPopup({ onClose }: { onClose: () => void }) {
         </p>
         <div className="bg-[#FED44D]/20 border border-[#FED44D] rounded-xl p-4 mb-6">
           <p className="text-[#0B1D51] font-bold text-sm">💰 Know a homeowner? Refer them and earn cash!</p>
-          <p className="text-gray-600 text-sm mt-1">We pay referral bonuses for every installation that closes.</p>
+          <p className="text-gray-600 text-sm mt-1">Eligible completed and funded projects earn points toward rewards.</p>
         </div>
         <a href="tel:8666468499"
           className="block w-full bg-[#2BABE2] text-white font-bold py-3 rounded-xl hover:bg-[#1a9fd4] transition-colors text-sm no-underline mb-2">
@@ -133,12 +132,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
       <Navbar />
+      <div className="pt-[84px]"><PowerRewardsAnnouncement /></div>
 
       {/* ═══════════ HERO ═══════════ */}
       <section className="relative min-h-[90vh] flex items-center"
         style={{ backgroundImage: `url(${HERO_IMG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
         <div className="absolute inset-0" style={{ background: "rgba(11,29,81,0.40)" }} />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-28 flex flex-col items-center gap-8 w-full text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-20 flex flex-col items-center gap-8 w-full text-center">
           {/* Headline — centered above widget, matching pellsolar.com */}
           <div className="text-white max-w-3xl">
             <div className="inline-flex items-center gap-2 border border-white/40 text-white text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full mb-6">
@@ -170,6 +170,9 @@ export default function Home() {
               </Link>)}
             </div>
           </div>
+
+          {/* Seasonal invitation follows the unchanged three service buttons. */}
+          <div className="w-full max-w-5xl"><PowerRewardsHomeLink /></div>
         </div>
       </section>
 
@@ -389,135 +392,6 @@ export default function Home() {
           </div>
           <LiveReviewLinks className="mb-8" />
           <div className="text-center"><Link href="/reviews" className="btn-green">READ CUSTOMER FEEDBACK →</Link></div>
-        </div>
-      </section>
-
-      {/* ═══════════ REFERRAL PROGRAM ═══════════ */}
-      <section className="py-20 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #0B1D51 0%, #0f2a6b 50%, #0B1D51 100%)" }}>
-        {/* Decorative glows */}
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(254,212,77,0.10) 0%, transparent 70%)", transform: "translate(30%, -30%)" }} />
-        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full pointer-events-none" style={{ background: "radial-gradient(circle, rgba(43,171,226,0.10) 0%, transparent 70%)", transform: "translate(-30%, 30%)" }} />
-
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
-          {/* Header */}
-          <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 border text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full mb-6" style={{ borderColor: "rgba(254,212,77,0.4)", background: "rgba(254,212,77,0.12)", color: "#FED44D" }}>
-              ⚡ Referral Program
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-5" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-              Know Someone Who Needs Solar?<br />
-              <span style={{ color: "#FED44D" }}>Earn Up to $2,000 Cash.</span>
-            </h2>
-            <p className="text-lg max-w-xl mx-auto leading-relaxed" style={{ color: "rgba(255,255,255,0.72)" }}>
-              Our customers are our best salespeople. Sign up free, share your personal link, and get paid when your friends go solar — no selling required.
-            </p>
-          </div>
-
-          {/* Two-column grid */}
-          <div className="grid lg:grid-cols-2 gap-10 items-start">
-
-            {/* LEFT — Reward tiers + testimonial */}
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "rgba(255,255,255,0.45)" }}>How much you earn</p>
-
-              {/* Tier 1 */}
-              <div className="flex items-center gap-4 rounded-2xl p-5 mb-4 transition-colors" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl" style={{ background: "rgba(254,212,77,0.18)" }}>☀️</div>
-                <div className="flex-1">
-                  <div className="font-bold text-white text-base">Solar + Battery System</div>
-                  <div className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>Friend installs panels + Powerwall</div>
-                </div>
-                <div className="font-extrabold text-xl whitespace-nowrap" style={{ fontFamily: "'Montserrat', sans-serif", color: "#FED44D" }}>$500–$2,000</div>
-              </div>
-
-              {/* Tier 2 */}
-              <div className="flex items-center gap-4 rounded-2xl p-5 mb-4 transition-colors" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl" style={{ background: "rgba(43,171,226,0.18)" }}>🔋</div>
-                <div className="flex-1">
-                  <div className="font-bold text-white text-base">Battery-Only Install</div>
-                  <div className="text-sm" style={{ color: "rgba(255,255,255,0.55)" }}>Friend adds a Powerwall to existing solar</div>
-                </div>
-                <div className="font-extrabold text-xl whitespace-nowrap" style={{ fontFamily: "'Montserrat', sans-serif", color: "#FED44D" }}>$250–$500</div>
-              </div>
-
-              <p className="text-xs leading-relaxed mb-8" style={{ color: "rgba(255,255,255,0.35)" }}>
-                Reward scales with system size. Paid after installation is complete. No limit on how many friends you can refer.
-              </p>
-
-              {/* Customer testimonial */}
-              <div className="rounded-2xl p-5" style={{ background: "rgba(254,212,77,0.08)", border: "1px solid rgba(254,212,77,0.22)" }}>
-                <p className="text-sm leading-relaxed italic mb-3" style={{ color: "rgba(255,255,255,0.80)" }}>
-                  "I referred my neighbor and got a check in the mail two months later. Easiest $500 I've ever made."
-                </p>
-                <p className="text-sm font-bold" style={{ color: "#FED44D" }}>— Michael P., Fontana CA</p>
-              </div>
-
-              {/* Stats row */}
-              <div className="flex flex-wrap gap-8 mt-10 pt-8" style={{ borderTop: "1px solid rgba(255,255,255,0.10)" }}>
-                {[
-                  { num: "Local", label: "family-owned\nsolar company" },
-                  { num: "$0", label: "cost to join\nthe program" },
-                  { num: "$2K", label: "max reward\nper referral" },
-                ].map(s => (
-                  <div key={s.num}>
-                    <div className="font-extrabold text-3xl" style={{ fontFamily: "'Montserrat', sans-serif", color: "#FED44D" }}>{s.num}</div>
-                    <div className="text-xs mt-1 leading-relaxed" style={{ color: "rgba(255,255,255,0.50)" }}>{s.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* RIGHT — App signup card */}
-            <div className="bg-white rounded-3xl p-8 text-center" style={{ boxShadow: "0 24px 60px rgba(0,0,0,0.28)" }}>
-              {/* App icon */}
-              <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5" style={{ background: "linear-gradient(135deg, #2BABE2 0%, #0B1D51 100%)", boxShadow: "0 8px 24px rgba(43,171,226,0.35)" }}>☀️</div>
-
-              <h3 className="text-xl font-extrabold text-gray-900 mb-3" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                Join the Pell Solar<br />Referral Program
-              </h3>
-              <p className="text-sm text-gray-500 leading-relaxed mb-6">
-                Create your free account in 2 minutes. Get your personal referral link and track every referral in real time.
-              </p>
-
-              {/* Steps */}
-              <div className="flex flex-col gap-3 mb-7 text-left">
-                {[
-                  { n: "1", text: <><strong className="text-gray-900">Sign up free</strong> — takes 2 minutes, no credit card</> },
-                  { n: "2", text: <><strong className="text-gray-900">Get your link</strong> — share by text, email, or social media</> },
-                  { n: "3", text: <><strong className="text-gray-900">Get paid</strong> — we send your reward when the job is done</> },
-                ].map(step => (
-                  <div key={step.n} className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black text-white flex-shrink-0 mt-0.5" style={{ background: "#2BABE2" }}>{step.n}</div>
-                    <p className="text-sm text-gray-600 leading-relaxed">{step.text}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* QR code + label */}
-              <div className="flex flex-col items-center mb-6">
-                <div className="rounded-2xl p-3 mb-2" style={{ background: "#f8fafc", border: "1px solid #e5e7eb" }}>
-                  <img src={REFERRAL_QR_IMG} alt="Scan to join Pell Solar Referral Program" className="w-32 h-32" />
-                </div>
-                <p className="text-xs text-gray-400 font-medium">📱 Point your phone camera here to sign up</p>
-              </div>
-
-              {/* CTA button */}
-              <a
-                href={REFERRAL_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full font-extrabold text-sm text-white py-4 rounded-2xl mb-3 transition-all hover:opacity-90 no-underline"
-                style={{ background: "linear-gradient(135deg, #2BABE2 0%, #1a7fc4 100%)", letterSpacing: ".04em" }}
-              >
-                CREATE MY FREE ACCOUNT →
-              </a>
-
-              <p className="text-xs text-gray-400">
-                Already have an account?{" "}
-                <a href={REFERRAL_APP_URL} target="_blank" rel="noopener noreferrer" className="font-semibold no-underline hover:underline" style={{ color: "#2BABE2" }}>Log in here</a>
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 

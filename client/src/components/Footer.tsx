@@ -75,10 +75,10 @@ export default function Footer() {
               ))}
               <li>
                 <Link
-                  href="/referral-program"
+                  href="/power-rewards"
                   className="text-[#FED44D] no-underline text-sm font-semibold hover:text-white transition-colors"
                 >
-                  ⚡ Referral Program
+                  Pell Power Rewards
                 </Link>
               </li>
             </ul>
