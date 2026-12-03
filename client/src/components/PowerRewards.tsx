@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { BatteryCharging, Sun, Smartphone, Share2, CheckCircle2, ArrowRight } from "lucide-react";
+import { BatteryCharging, Sun, Smartphone, Share2, CheckCircle2, ArrowRight, Gift } from "lucide-react";
 export const REWARDS_PAGE = "/power-rewards";
 const INFO =
   "https://app.pellsolar.com/power-rewards.html?utm_source=website&utm_medium=owned&utm_campaign=power_rewards_launch&utm_content=homepage";
@@ -53,7 +53,7 @@ export default function PowerRewards({
   return (
     <section
       id="power-rewards"
-      className="bg-[#153e32] text-white pb-14 md:pb-20 scroll-mt-24"
+      className="bg-[#0b1d51] text-white pb-14 md:pb-20 scroll-mt-24"
     >
       <img src="/christmas-rewards-garland.svg" alt="" className="w-full h-auto max-h-28" />
       <div className="max-w-6xl mx-auto px-6 pt-6">
@@ -144,7 +144,7 @@ export default function PowerRewards({
           </div>
         </div>
         <div className="mt-14 mb-6">
-          <p className="text-[#73efad] text-sm font-extrabold tracking-widest">TWO WAYS TO EARN</p>
+          <p className="flex items-center gap-2 text-[#8de0ff] text-sm font-extrabold tracking-widest"><Gift aria-hidden="true" className="h-5 w-5" /> SHARE A LITTLE CHRISTMAS CHEER</p>
           <h2 className="mt-2 text-3xl md:text-4xl font-extrabold">Every qualifying project gets you closer.</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
@@ -163,16 +163,17 @@ export default function PowerRewards({
             <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/65 px-4 py-2 text-sm font-bold"><Sun aria-hidden="true" className="h-5 w-5" /> Six combined projects reach the goal</div>
           </div>
         </div>
-        <div className="mt-6 rounded-3xl border border-[#73efad]/40 bg-[#0d2d23] p-6 md:p-8">
+        <div className="mt-6 rounded-3xl border border-[#a8d5e8] bg-[#eaf5ff] text-[#10224d] p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-lg"><p className="text-xs font-extrabold tracking-widest text-[#73efad]">ONE EXAMPLE OF REACHING YOUR GOAL</p><h3 className="mt-2 text-2xl md:text-3xl font-extrabold">6 solar + battery projects.<br /><span className="text-[#73efad]">12 points. Your choice of reward.</span></h3></div>
+            <div className="max-w-lg"><p className="text-xs font-extrabold tracking-widest text-[#187442]">ONE EXAMPLE OF REACHING YOUR GOAL</p><h3 className="mt-2 text-2xl md:text-3xl font-extrabold">6 solar + battery projects.<br /><span className="text-[#187442]">12 points. Your choice of reward.</span></h3></div>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2" aria-label="Example: six completed and funded solar-plus-battery projects, worth two points each">
-              {[1,2,3,4,5,6].map(n=><div key={n} className="rounded-xl bg-[#1c513b] border border-[#73efad]/35 px-4 py-3 text-center"><span className="block text-xs text-white/75">Project {n}</span><span className="block mt-1 text-2xl font-extrabold text-[#73efad]">+2</span></div>)}
+              {[1,2,3,4,5,6].map(n=><div key={n} className="rounded-xl bg-white border border-[#a8d5e8] px-4 py-3 text-center"><span className="block text-xs text-[#466275]">Project {n}</span><span className="block mt-1 text-2xl font-extrabold text-[#187442]">+2</span></div>)}
             </div>
           </div>
-          <p className="mt-5 text-sm leading-relaxed text-white/80">Or reach 12 points with 12 battery/expansion projects, or a mix. Points become available only after completed installation and funding are verified. An introduction alone does not earn points.</p>
+          <p className="mt-5 text-sm leading-relaxed text-[#466275]">Or reach 12 points with 12 battery/expansion projects, or a mix. Points become available only after completed installation and funding are verified. An introduction alone does not earn points.</p>
         </div>
         <div className="mt-12 overflow-hidden rounded-3xl bg-[#10224d] border border-[#75d7ef]/35 grid md:grid-cols-[1.35fr_1fr]">
+          <img src="/christmas-rewards-garland.svg" alt="" className="md:col-span-2 w-full h-16 object-cover object-top" />
           <div className="p-7 md:p-10">
             <p className="text-[#75d7ef] text-sm font-extrabold tracking-widest">YOUR REFERRALS, ALL IN ONE PLACE</p>
             <h2 className="mt-3 text-3xl md:text-4xl leading-tight font-extrabold">Share in seconds.<br />Track every step.</h2>
