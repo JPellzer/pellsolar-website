@@ -7,9 +7,9 @@ const ACCOUNT =
 const APP = "https://apps.apple.com/us/app/pell-solar-referral/id6760663938";
 export function PowerRewardsAnnouncement() {
   return (
-    <Link href={REWARDS_PAGE} className="block bg-[#153e32] text-[#fff8e9] no-underline border-b-2 border-[#e4c48b] focus-visible:outline-4 focus-visible:outline-[#e4c48b]">
+    <Link href={REWARDS_PAGE} className="block bg-[#153e32] text-[#fff8e9] no-underline border-b-2 border-[#b7ddc9] focus-visible:outline-4 focus-visible:outline-[#80e6ac]">
       <div className="max-w-7xl mx-auto px-5 py-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-4 text-center">
-        <span className="text-xs font-extrabold tracking-widest text-[#f3d593]">CHRISTMAS AT PELL SOLAR</span>
+        <span className="text-xs font-extrabold tracking-widest text-white">CHRISTMAS AT PELL SOLAR</span>
         <span className="text-base md:text-lg font-bold">Refer friends. Earn an expansion or $6,000 cash.</span>
         <span className="text-sm font-semibold underline underline-offset-4">12-point goal · See how it works →</span>
       </div>
@@ -20,7 +20,7 @@ export function PowerRewardsHomeLink() {
   return (
     <Link
       href={REWARDS_PAGE}
-      className="group relative block overflow-hidden rounded-3xl border-2 border-[#e4c48b] bg-[#fff8e9] text-[#153e32] no-underline shadow-[0_18px_60px_rgba(0,0,0,0.35)] focus-visible:outline-4 focus-visible:outline-[#e4c48b]"
+      className="group relative block overflow-hidden rounded-3xl border-2 border-[#b7ddc9] bg-white text-[#153e32] no-underline shadow-[0_18px_60px_rgba(0,0,0,0.35)] focus-visible:outline-4 focus-visible:outline-[#80e6ac]"
     >
       <div className="grid md:grid-cols-[1.35fr_1fr] text-left">
         <div className="relative p-6 md:p-8">
@@ -35,7 +35,7 @@ export function PowerRewardsHomeLink() {
           <img src="/christmas-rewards-home.png" alt="Illustration of a solar home decorated with Christmas lights" className="absolute inset-0 h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#09281e]/95 via-transparent to-transparent" />
           <div className="absolute bottom-6 left-6 right-6 text-white">
-            <span className="block text-[#efd298] text-sm font-bold tracking-widest">SHARE A LITTLE GOOD ENERGY</span>
+            <span className="block text-white text-sm font-bold tracking-widest">SHARE A LITTLE GOOD ENERGY</span>
             <span className="block mt-2 font-serif text-3xl leading-tight">Make spirits bright.<br />And your next reward bigger.</span>
           </div>
         </div>
@@ -54,17 +54,18 @@ export default function PowerRewards({
       id="power-rewards"
       className="bg-[#153e32] text-white pb-14 md:pb-20 scroll-mt-24"
     >
-      <img src="/christmas-rewards-garland.svg" alt="" className="w-full h-auto max-h-40" />
+      <img src="/christmas-rewards-garland.svg" alt="" className="w-full h-auto max-h-28" />
       <div className="max-w-6xl mx-auto px-6 pt-6">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <p className="text-[#e4c48b] font-bold text-sm tracking-widest mb-4">
-              CHRISTMAS GOOD ENERGY · PELL POWER REWARDS
-            </p>
+            <div className="flex items-center gap-4 mb-4">
+              <img src="/manus-storage/pell-logo-yellow_77e86543.png" alt="Pell Solar — Let the Sun Shine In" className="w-32 h-auto shrink-0" />
+              <p className="text-white font-bold text-xs sm:text-sm tracking-widest">CHRISTMAS GOOD ENERGY<br />PELL POWER REWARDS</p>
+            </div>
             <Heading className="text-4xl md:text-5xl font-extrabold leading-tight mb-5">
               A little Christmas cheer.
               <br />
-              <span className="text-[#e4c48b]">A powerful reward.</span>
+              <span className="text-white">A powerful reward.</span>
             </Heading>
             <p className="text-xl leading-relaxed mb-6">
               Introduce friends to Pell Solar. Earn points from qualifying
@@ -76,17 +77,17 @@ export default function PowerRewards({
                 With standard installation on an eligible, compatible Powerwall
                 3 system.
               </p>
-              <p className="text-3xl font-extrabold text-[#e4c48b]">
+              <p className="text-3xl font-extrabold text-[#64f5a0]">
                 Or $6,000 cash.
               </p>
             </div>
             <a
               href={INFO}
-              className="inline-flex bg-[#e4c48b] text-[#0B1D51] font-bold text-lg px-6 py-4 rounded-lg mt-6 focus-visible:outline-4 focus-visible:outline-white"
+              className="inline-flex bg-[#17623b] border border-white/50 text-white font-bold text-lg px-6 py-4 rounded-lg mt-6 focus-visible:outline-4 focus-visible:outline-white"
             >
               Check program availability
             </a>
-            <p className="mt-4 text-base font-semibold text-[#e4c48b]">
+            <p className="mt-4 text-base font-semibold text-white">
               New enrollment is being prepared and is not open yet.
             </p>
             <p className="mt-4 text-base text-white/85">
@@ -97,14 +98,14 @@ export default function PowerRewards({
               Already a member?{" "}
               <a
                 href={ACCOUNT}
-                className="underline underline-offset-4 font-bold text-[#e4c48b]"
+                className="underline underline-offset-4 font-bold text-white"
               >
                 Sign in to track your referrals
               </a>
               .
             </p>
           </div>
-          <div className="bg-[#fffaf2] text-[#173f32] rounded-2xl overflow-hidden">
+          <div className="bg-white text-[#173f32] rounded-2xl overflow-hidden">
             <img src="/christmas-rewards-home.png" alt="Illustration of a solar home with warm Christmas lights" className="w-full h-52 md:h-64 object-cover" />
             <div className="p-6 md:p-8">
             <h2 className="text-2xl font-extrabold mb-6">
@@ -143,7 +144,7 @@ export default function PowerRewards({
         </div>
         <div className="grid md:grid-cols-2 gap-5 mt-10">
           <div className="rounded-xl border border-white/25 p-6">
-            <p className="text-3xl font-extrabold text-[#e4c48b]">1 point</p>
+            <p className="text-3xl font-extrabold text-white">1 point</p>
             <h3 className="text-xl font-bold mt-2">
               Battery-only or eligible expansion
             </h3>
@@ -154,7 +155,7 @@ export default function PowerRewards({
             </p>
           </div>
           <div className="rounded-xl border border-white/25 p-6">
-            <p className="text-3xl font-extrabold text-[#e4c48b]">2 points</p>
+            <p className="text-3xl font-extrabold text-white">2 points</p>
             <h3 className="text-xl font-bold mt-2">Solar + battery together</h3>
             <p className="mt-2 text-base leading-relaxed text-white/85">
               A qualifying combined installation earns two points. Six of these
@@ -181,7 +182,7 @@ export default function PowerRewards({
           </div>
           <a
             href={APP}
-            className="inline-flex justify-center rounded-lg border border-white/60 px-6 py-4 font-bold text-base focus-visible:outline-4 focus-visible:outline-[#e4c48b]"
+            className="inline-flex justify-center rounded-lg border border-white/60 px-6 py-4 font-bold text-base focus-visible:outline-4 focus-visible:outline-[#80e6ac]"
           >
             Download the iPhone app
           </a>
