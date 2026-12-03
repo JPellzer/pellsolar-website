@@ -29,8 +29,13 @@ export function PowerRewardsHomeLink() {
           <span className="inline-flex rounded-full bg-[#153e32] px-3 py-1.5 text-xs font-extrabold tracking-wider text-white">PELL POWER REWARDS · CHRISTMAS EDITION</span>
           <h2 className="mt-5 text-[34px] md:text-[42px] font-extrabold leading-[1.08] tracking-tight">Battery expansion.<br /><span className="text-[#187442]">Or $6,000 cash.</span></h2>
           <p className="mt-4 text-lg font-bold">Refer friends. Earn 12 points. Choose.</p>
-          <p className="mt-2 max-w-lg text-base leading-relaxed text-[#44594a]">A Tesla Powerwall 3 Expansion with standard installation on an eligible system—or a $6,000 check.</p>
-          <span className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#17623b] px-6 py-4 text-lg font-bold text-white shadow-sm group-hover:bg-[#124e2f]">Explore Power Rewards <span aria-hidden="true" className="ml-3">→</span></span>
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_64px] sm:grid-cols-[minmax(0,1fr)_96px] items-center gap-3 md:gap-5">
+            <div>
+              <p className="text-base leading-relaxed text-[#44594a]">A Tesla Powerwall 3 Expansion with standard installation on an eligible system—or a $6,000 check.</p>
+              <span className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#17623b] px-4 md:px-6 py-4 text-base md:text-lg font-bold text-white shadow-sm group-hover:bg-[#124e2f]">Explore Power Rewards <span aria-hidden="true" className="ml-2">→</span></span>
+            </div>
+            <img src="/christmas-rewards-tree-realistic.png" alt="" aria-hidden="true" className="w-full h-auto" />
+          </div>
           <span className="block mt-3 text-sm leading-relaxed text-[#536653]">Qualifying completed and funded referrals. Eligibility and installation review apply.</span>
         </div>
         <div className="relative min-h-56 md:min-h-full overflow-hidden bg-[#153e32]">
