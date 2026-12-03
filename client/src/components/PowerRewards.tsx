@@ -41,6 +41,10 @@ export function PowerRewardsHomeLink() {
         <div className="relative min-h-56 md:min-h-full overflow-hidden bg-[#153e32]">
           <img src="/christmas-rewards-home.png" alt="Illustration of a solar home decorated with Christmas lights" className="absolute inset-0 h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#09281e]/95 via-transparent to-transparent" />
+          <div className="absolute top-4 right-5 rounded-xl bg-[#0b1d51]/90 border border-white/25 px-4 py-3 text-center shadow-lg">
+            <img src="/rewards-expansion-realistic.png" alt="Tesla Powerwall 3 Expansion product rendering" className="h-24 md:h-36 w-auto mx-auto object-contain" />
+            <span className="block mt-2 text-[10px] font-bold tracking-wide text-white">EXPANSION REWARD</span>
+          </div>
           <div className="absolute bottom-6 left-6 right-6 text-white">
             <span className="block text-white text-sm font-bold tracking-widest">SHARE A LITTLE GOOD ENERGY</span>
             <span className="block mt-2 font-serif text-3xl leading-tight">Make spirits bright.<br />And your next reward bigger.</span>
@@ -78,7 +82,8 @@ export default function PowerRewards({
               Introduce friends to Pell Solar. Earn points from qualifying
               installations. At <strong>12 available points</strong>, choose:
             </p>
-            <div className="bg-white/10 border border-white/20 rounded-2xl p-6 space-y-4">
+            <div className="bg-white/10 border border-white/20 rounded-2xl p-6 flex items-center gap-4">
+              <div className="flex-1 space-y-4">
               <p className="text-xl font-bold">Tesla Powerwall 3 Expansion</p>
               <p className="text-base text-white/85">
                 With standard installation on an eligible, compatible Powerwall
@@ -87,6 +92,8 @@ export default function PowerRewards({
               <p className="text-3xl font-extrabold text-[#64f5a0]">
                 Or $6,000 cash.
               </p>
+              </div>
+              <img src="/rewards-expansion-realistic.png" alt="Tesla Powerwall 3 Expansion product rendering" className="w-24 sm:w-28 h-48 object-contain shrink-0" />
             </div>
             <a
               href={INFO}
