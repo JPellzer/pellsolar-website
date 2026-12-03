@@ -5,22 +5,41 @@ const INFO =
 const ACCOUNT =
   "https://app.pellsolar.com/app?utm_source=website&utm_medium=owned&utm_campaign=power_rewards_launch&utm_content=member_login";
 const APP = "https://apps.apple.com/us/app/pell-solar-referral/id6760663938";
+export function PowerRewardsAnnouncement() {
+  return (
+    <Link href={REWARDS_PAGE} className="block bg-[#153e32] text-[#fff8e9] no-underline border-b-2 border-[#e4c48b] focus-visible:outline-4 focus-visible:outline-[#e4c48b]">
+      <div className="max-w-7xl mx-auto px-5 py-3 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-4 text-center">
+        <span className="text-xs font-extrabold tracking-widest text-[#f3d593]">CHRISTMAS AT PELL SOLAR</span>
+        <span className="text-base md:text-lg font-bold">Refer friends. Earn an expansion or $6,000 cash.</span>
+        <span className="text-sm font-semibold underline underline-offset-4">12-point goal · See how it works →</span>
+      </div>
+    </Link>
+  );
+}
 export function PowerRewardsHomeLink() {
   return (
     <Link
       href={REWARDS_PAGE}
-      className="block rounded-xl border border-[#e4c48b]/60 bg-[#153e32]/95 p-4 text-white no-underline focus-visible:outline-4 focus-visible:outline-[#e4c48b]"
+      className="group relative block overflow-hidden rounded-3xl border-2 border-[#e4c48b] bg-[#fff8e9] text-[#153e32] no-underline shadow-[0_18px_60px_rgba(0,0,0,0.35)] focus-visible:outline-4 focus-visible:outline-[#e4c48b]"
     >
-      <span className="block text-sm font-bold tracking-wide text-[#e4c48b]">
-        CHRISTMAS GOOD ENERGY · PELL POWER REWARDS
-      </span>
-      <span className="block text-lg font-bold mt-1">
-        Refer friends. Earn 12 points. Choose an eligible battery expansion or
-        $6,000.
-      </span>
-      <span className="block text-base mt-2 underline underline-offset-4">
-        See how it works
-      </span>
+      <div className="grid md:grid-cols-[1.35fr_1fr] text-left">
+        <div className="relative p-6 md:p-8">
+          <span className="inline-flex rounded-full bg-[#153e32] px-3 py-1.5 text-xs font-extrabold tracking-wider text-white">PELL POWER REWARDS · CHRISTMAS EDITION</span>
+          <h2 className="mt-5 text-[34px] md:text-[42px] font-extrabold leading-[1.08] tracking-tight">Battery expansion.<br /><span className="text-[#187442]">Or $6,000 cash.</span></h2>
+          <p className="mt-4 text-lg font-bold">Refer friends. Earn 12 points. Choose.</p>
+          <p className="mt-2 max-w-lg text-base leading-relaxed text-[#44594a]">A Tesla Powerwall 3 Expansion with standard installation on an eligible system—or a $6,000 check.</p>
+          <span className="mt-6 inline-flex items-center justify-center rounded-xl bg-[#17623b] px-6 py-4 text-lg font-bold text-white shadow-sm group-hover:bg-[#124e2f]">Explore Power Rewards <span aria-hidden="true" className="ml-3">→</span></span>
+          <span className="block mt-3 text-sm leading-relaxed text-[#536653]">Qualifying completed and funded referrals. Eligibility and installation review apply.</span>
+        </div>
+        <div className="relative min-h-56 md:min-h-full overflow-hidden bg-[#153e32]">
+          <img src="/christmas-rewards-home.png" alt="Illustration of a solar home decorated with Christmas lights" className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#09281e]/95 via-transparent to-transparent" />
+          <div className="absolute bottom-6 left-6 right-6 text-white">
+            <span className="block text-[#efd298] text-sm font-bold tracking-widest">SHARE A LITTLE GOOD ENERGY</span>
+            <span className="block mt-2 font-serif text-3xl leading-tight">Make spirits bright.<br />And your next reward bigger.</span>
+          </div>
+        </div>
+      </div>
     </Link>
   );
 }
@@ -65,8 +84,11 @@ export default function PowerRewards({
               href={INFO}
               className="inline-flex bg-[#e4c48b] text-[#0B1D51] font-bold text-lg px-6 py-4 rounded-lg mt-6 focus-visible:outline-4 focus-visible:outline-white"
             >
-              Check availability &amp; get started
+              Check program availability
             </a>
+            <p className="mt-4 text-base font-semibold text-[#e4c48b]">
+              New enrollment is being prepared and is not open yet.
+            </p>
             <p className="mt-4 text-base text-white/85">
               Customers and noncustomers welcome where eligible. No purchase
               required to join.

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/Navbar";
-import PowerRewards, { PowerRewardsHomeLink } from "@/components/PowerRewards";
+import { PowerRewardsAnnouncement, PowerRewardsHomeLink } from "@/components/PowerRewards";
 import FinancingOptions from "@/components/FinancingOptions";
 import Footer from "@/components/Footer";
 import { ArrowRight, CheckCircle } from "lucide-react";
@@ -132,12 +132,13 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
       <Navbar />
+      <div className="pt-[84px]"><PowerRewardsAnnouncement /></div>
 
       {/* ═══════════ HERO ═══════════ */}
       <section className="relative min-h-[90vh] flex items-center"
         style={{ backgroundImage: `url(${HERO_IMG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
         <div className="absolute inset-0" style={{ background: "rgba(11,29,81,0.40)" }} />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-28 flex flex-col items-center gap-8 w-full text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-20 flex flex-col items-center gap-8 w-full text-center">
           {/* Headline — centered above widget, matching pellsolar.com */}
           <div className="text-white max-w-3xl">
             <div className="inline-flex items-center gap-2 border border-white/40 text-white text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full mb-6">
@@ -155,8 +156,6 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="w-full max-w-3xl"><PowerRewardsHomeLink /></div>
-
           {/* Widget — centered below headline, matching pellsolar.com */}
           <div className="w-full flex justify-center">
             <div className="grid md:grid-cols-3 gap-4 w-full max-w-5xl text-left">
@@ -171,6 +170,9 @@ export default function Home() {
               </Link>)}
             </div>
           </div>
+
+          {/* Seasonal invitation follows the unchanged three service buttons. */}
+          <div className="w-full max-w-5xl"><PowerRewardsHomeLink /></div>
         </div>
       </section>
 
@@ -193,8 +195,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <PowerRewards />
 
       {/* ═══════════ REVIEW BADGES ═══════════ */}
       <section className="py-5 bg-white border-b border-gray-100">
