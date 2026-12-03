@@ -156,7 +156,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Widget — centered below headline, matching pellsolar.com */}
+          {/* Lead with the seasonal campaign; keep all three service cards directly below. */}
+          <div className="w-full max-w-5xl"><PowerRewardsHomeLink /></div>
+
+          {/* Service choices remain available beneath the campaign. */}
           <div className="w-full flex justify-center">
             <div className="grid md:grid-cols-3 gap-4 w-full max-w-5xl text-left">
               {[
@@ -171,8 +174,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Seasonal invitation follows the unchanged three service buttons. */}
-          <div className="w-full max-w-5xl"><PowerRewardsHomeLink /></div>
         </div>
       </section>
 
