@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { BatteryCharging, Sun, Smartphone, Share2, CheckCircle2, ArrowRight } from "lucide-react";
 export const REWARDS_PAGE = "/power-rewards";
 const INFO =
   "https://app.pellsolar.com/power-rewards.html?utm_source=website&utm_medium=owned&utm_campaign=power_rewards_launch&utm_content=homepage";
@@ -142,50 +143,61 @@ export default function PowerRewards({
             </div>
           </div>
         </div>
-        <div className="grid md:grid-cols-2 gap-5 mt-10">
-          <div className="rounded-xl border border-white/25 p-6">
-            <p className="text-3xl font-extrabold text-white">1 point</p>
-            <h3 className="text-xl font-bold mt-2">
-              Battery-only or eligible expansion
-            </h3>
-            <p className="mt-2 text-base leading-relaxed text-white/85">
-              Already have a compatible battery? A referred customer may only
-              need more storage. A qualifying expansion-only installation
-              counts, too.
-            </p>
+        <div className="mt-14 mb-6">
+          <p className="text-[#73efad] text-sm font-extrabold tracking-widest">TWO WAYS TO EARN</p>
+          <h2 className="mt-2 text-3xl md:text-4xl font-extrabold">Every qualifying project gets you closer.</h2>
+        </div>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="relative overflow-hidden rounded-3xl bg-[#c9f5df] text-[#103c2a] p-7 md:p-8 shadow-lg">
+            <BatteryCharging aria-hidden="true" className="absolute right-7 top-7 h-16 w-16 text-[#187442]" strokeWidth={1.5} />
+            <div className="flex items-baseline gap-3"><span className="text-7xl font-black leading-none">1</span><span className="text-2xl font-bold">point</span></div>
+            <h3 className="mt-6 text-2xl font-extrabold">Battery or expansion</h3>
+            <p className="mt-3 text-base leading-relaxed">Refer someone who needs battery backup—or more storage for a compatible system they already own.</p>
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/65 px-4 py-2 text-sm font-bold"><CheckCircle2 aria-hidden="true" className="h-5 w-5" /> Eligible expansion-only projects count</div>
           </div>
-          <div className="rounded-xl border border-white/25 p-6">
-            <p className="text-3xl font-extrabold text-white">2 points</p>
-            <h3 className="text-xl font-bold mt-2">Solar + battery together</h3>
-            <p className="mt-2 text-base leading-relaxed text-white/85">
-              A qualifying combined installation earns two points. Six of these
-              projects reach the 12-point reward goal.
-            </p>
+          <div className="relative overflow-hidden rounded-3xl bg-[#bcecff] text-[#0b3147] p-7 md:p-8 shadow-lg">
+            <div aria-hidden="true" className="absolute right-7 top-7 flex items-center gap-1 text-[#076784]"><Sun className="h-12 w-12" strokeWidth={1.5} /><BatteryCharging className="h-10 w-10" strokeWidth={1.5} /></div>
+            <div className="flex items-baseline gap-3"><span className="text-7xl font-black leading-none">2</span><span className="text-2xl font-bold">points</span></div>
+            <h3 className="mt-6 text-2xl font-extrabold">Solar + battery</h3>
+            <p className="mt-3 text-base leading-relaxed">Refer someone who wants solar panels and a battery installed together. Each qualifying combined project earns two points.</p>
+            <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/65 px-4 py-2 text-sm font-bold"><Sun aria-hidden="true" className="h-5 w-5" /> Six combined projects reach the goal</div>
           </div>
         </div>
-        <p className="mt-5 text-base text-white/90">
-          You can also reach 12 points with 12 battery/expansion projects or a
-          mix. Points become available after completed installation and funding
-          are verified. An introduction alone does not earn points.
-        </p>
-        <div className="mt-10 border-t border-white/20 pt-8 grid md:grid-cols-[1fr_auto] gap-6 items-center">
-          <div>
-            <h2 className="text-2xl font-bold">
-              Take your referrals with you.
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-white/85">
-              Download Pell Solar Referral for iPhone to share referrals and
-              follow project progress. The updated points experience is awaiting
-              Apple review; use your browser for Power Rewards until the update
-              is released, then sign in with the same account.
-            </p>
+        <div className="mt-6 rounded-3xl border border-[#73efad]/40 bg-[#0d2d23] p-6 md:p-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-lg"><p className="text-xs font-extrabold tracking-widest text-[#73efad]">ONE EXAMPLE OF REACHING YOUR GOAL</p><h3 className="mt-2 text-2xl md:text-3xl font-extrabold">6 solar + battery projects.<br /><span className="text-[#73efad]">12 points. Your choice of reward.</span></h3></div>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2" aria-label="Example: six completed and funded solar-plus-battery projects, worth two points each">
+              {[1,2,3,4,5,6].map(n=><div key={n} className="rounded-xl bg-[#1c513b] border border-[#73efad]/35 px-4 py-3 text-center"><span className="block text-xs text-white/75">Project {n}</span><span className="block mt-1 text-2xl font-extrabold text-[#73efad]">+2</span></div>)}
+            </div>
           </div>
-          <a
-            href={APP}
-            className="inline-flex justify-center rounded-lg border border-white/60 px-6 py-4 font-bold text-base focus-visible:outline-4 focus-visible:outline-[#80e6ac]"
-          >
-            Download the iPhone app
-          </a>
+          <p className="mt-5 text-sm leading-relaxed text-white/80">Or reach 12 points with 12 battery/expansion projects, or a mix. Points become available only after completed installation and funding are verified. An introduction alone does not earn points.</p>
+        </div>
+        <div className="mt-12 overflow-hidden rounded-3xl bg-[#10224d] border border-[#75d7ef]/35 grid md:grid-cols-[1.35fr_1fr]">
+          <div className="p-7 md:p-10">
+            <p className="text-[#75d7ef] text-sm font-extrabold tracking-widest">YOUR REFERRALS, ALL IN ONE PLACE</p>
+            <h2 className="mt-3 text-3xl md:text-4xl leading-tight font-extrabold">Share in seconds.<br />Track every step.</h2>
+            <div className="mt-6 space-y-4 text-base">
+              <p className="flex items-center gap-3"><Share2 aria-hidden="true" className="h-6 w-6 shrink-0 text-[#73efad]" /> Send your personal link by text or email.</p>
+              <p className="flex items-center gap-3"><CheckCircle2 aria-hidden="true" className="h-6 w-6 shrink-0 text-[#73efad]" /> Follow your referred projects.</p>
+              <p className="flex items-center gap-3"><BatteryCharging aria-hidden="true" className="h-6 w-6 shrink-0 text-[#73efad]" /> See pending and available points.</p>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={ACCOUNT} className="inline-flex items-center gap-2 rounded-xl bg-[#73efad] text-[#10224d] px-5 py-4 font-extrabold focus-visible:outline-4 focus-visible:outline-white">Open your account <ArrowRight aria-hidden="true" className="h-5 w-5" /></a>
+              <a href={APP} className="inline-flex items-center gap-2 rounded-xl border border-white/60 px-5 py-4 font-bold focus-visible:outline-4 focus-visible:outline-[#73efad]"><Smartphone aria-hidden="true" className="h-5 w-5" /> iPhone app</a>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-white/80">No download needed to use your account in a browser. The updated iPhone points experience is awaiting Apple review; use the browser for Power Rewards until it is released, then sign in with the same account.</p>
+          </div>
+          <div className="flex items-center justify-center p-8 bg-gradient-to-br from-[#184b60] to-[#12294d]" aria-hidden="true">
+            <div className="w-full max-w-[260px] rounded-[32px] border-4 border-[#75d7ef]/50 bg-[#f3fbff] p-5 text-[#10224d] shadow-2xl">
+              <div className="mx-auto mb-5 h-1.5 w-16 rounded-full bg-[#10224d]/20" />
+              <img src="/manus-storage/pell-logo-yellow_77e86543.png" alt="" className="mx-auto h-20 w-auto" />
+              <p className="mt-3 text-center text-xs font-bold tracking-wider text-[#36738a]">SHARE · FOLLOW · EARN</p>
+              <div className="mt-5 rounded-2xl bg-[#10224d] p-4 text-white"><Share2 className="h-7 w-7 text-[#73efad]" /><p className="mt-2 text-lg font-extrabold">Your personal<br />referral link</p><p className="mt-2 text-xs text-white/75">Easy to share with friends<br />and neighbors.</p></div>
+              <div className="mt-3 rounded-xl bg-[#c9f5df] p-3 text-sm font-bold text-[#103c2a]">Project updates</div>
+              <div className="mt-2 rounded-xl bg-[#bcecff] p-3 text-sm font-bold">Your reward progress</div>
+              <p className="mt-4 text-center text-[10px] text-slate-500">Illustration of account features</p>
+            </div>
+          </div>
         </div>
         <details className="mt-8 border-t border-white/20 pt-6 text-base">
           <summary className="cursor-pointer font-bold">
