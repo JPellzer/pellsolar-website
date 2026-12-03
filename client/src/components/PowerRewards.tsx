@@ -42,7 +42,7 @@ export function PowerRewardsHomeLink() {
           <img src="/christmas-rewards-home.png" alt="Illustration of a solar home decorated with Christmas lights" className="absolute inset-0 h-full w-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#09281e]/95 via-transparent to-transparent" />
           <div className="absolute top-4 right-5 rounded-xl bg-[#0b1d51]/90 border border-white/25 px-4 py-3 text-center shadow-lg">
-            <img src="/rewards-expansion-realistic.png" alt="Tesla Powerwall 3 Expansion product rendering" className="h-24 md:h-36 w-auto mx-auto object-contain" />
+            <img src="/rewards-expansion-bright.png" alt="Tesla Powerwall 3 Expansion product rendering" className="h-24 md:h-36 w-auto mx-auto object-contain" />
             <span className="block mt-2 text-[10px] font-bold tracking-wide text-white">EXPANSION REWARD</span>
           </div>
           <div className="absolute bottom-6 left-6 right-6 text-white">
@@ -93,7 +93,7 @@ export default function PowerRewards({
                 Or $6,000 cash.
               </p>
               </div>
-              <img src="/rewards-expansion-realistic.png" alt="Tesla Powerwall 3 Expansion product rendering" className="w-24 sm:w-28 h-48 object-contain shrink-0" />
+              <img src="/rewards-expansion-bright.png" alt="Tesla Powerwall 3 Expansion product rendering" className="w-24 sm:w-28 h-48 object-contain shrink-0" />
             </div>
             <a
               href={INFO}
