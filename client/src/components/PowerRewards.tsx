@@ -14,7 +14,7 @@ export function PowerRewardsAnnouncement() {
         <span className="text-base md:text-lg font-bold">Refer friends. Earn an expansion or $6,000 cash.</span>
         <span className="text-sm font-semibold underline underline-offset-4">12-point goal · See how it works →</span>
       </div>
-      <img src="/christmas-banner-lights.svg" alt="" aria-hidden="true" className="block w-full h-8 pointer-events-none" />
+      <img src="/christmas-banner-lights.svg" alt="" aria-hidden="true" className="block w-full h-14 pointer-events-none" />
     </Link>
   );
 }
