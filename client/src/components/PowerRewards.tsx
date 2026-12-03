@@ -173,7 +173,7 @@ export default function PowerRewards({
           <p className="mt-5 text-sm leading-relaxed text-[#466275]">Or reach 12 points with 12 battery/expansion projects, or a mix. Points become available only after completed installation and funding are verified. An introduction alone does not earn points.</p>
         </div>
         <div className="mt-12 overflow-hidden rounded-3xl bg-[#10224d] border border-[#75d7ef]/35 grid md:grid-cols-[1.35fr_1fr]">
-          <img src="/christmas-rewards-garland.svg" alt="" className="md:col-span-2 w-full h-16 object-cover object-top" />
+          <img src="/christmas-rewards-garland.svg" alt="" className="md:col-span-2 w-full h-auto" />
           <div className="p-7 md:p-10">
             <p className="text-[#75d7ef] text-sm font-extrabold tracking-widest">YOUR REFERRALS, ALL IN ONE PLACE</p>
             <h2 className="mt-3 text-3xl md:text-4xl leading-tight font-extrabold">Share in seconds.<br />Track every step.</h2>
