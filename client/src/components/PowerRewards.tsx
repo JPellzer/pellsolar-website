@@ -34,7 +34,7 @@ export function PowerRewardsHomeLink() {
               <p className="text-base leading-relaxed text-[#44594a]">A Tesla Powerwall 3 Expansion with standard installation on an eligible system—or a $6,000 check.</p>
               <span className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#17623b] px-4 md:px-6 py-4 text-base md:text-lg font-bold text-white shadow-sm group-hover:bg-[#124e2f]">Explore Power Rewards <span aria-hidden="true" className="ml-2">→</span></span>
             </div>
-            <img src="/christmas-rewards-tree-realistic.png" alt="" aria-hidden="true" className="w-full h-auto" />
+            <img src="/christmas-rewards-tree-realistic.png" alt="" aria-hidden="true" className="w-full h-auto origin-bottom-right scale-150 pointer-events-none" />
           </div>
           <span className="block mt-3 text-sm leading-relaxed text-[#536653]">Qualifying completed and funded referrals. Eligibility and installation review apply.</span>
         </div>
