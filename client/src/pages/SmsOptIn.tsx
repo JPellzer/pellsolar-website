@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { trpc } from "@/lib/trpc";
 
 export default function SmsOptIn() {
   const [form, setForm] = useState({
@@ -11,6 +12,11 @@ export default function SmsOptIn() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // The sign-up is saved in the CRM first; the confirmation shows only after it was saved.
+  const optIn = trpc.smsUpdates.optIn.useMutation({
+    onSuccess() { setSubmitted(true); window.scrollTo({ top: 0, behavior: "smooth" }); },
+    onError(err) { setErrors({ consent: err.message || "We could not save your sign-up. Please try again." }); },
+  });
 
   function validate() {
     const e: Record<string, string> = {};
@@ -35,9 +41,8 @@ export default function SmsOptIn() {
       return;
     }
     setErrors({});
-    setSubmitted(true);
-    // Scroll to top to show confirmation
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (optIn.isPending) return;
+    optIn.mutate({ firstName: form.firstName.trim(), lastName: form.lastName.trim(), phone: form.phone.trim(), email: form.email.trim(), consent: true, honeypot: "" });
   }
 
   return (
