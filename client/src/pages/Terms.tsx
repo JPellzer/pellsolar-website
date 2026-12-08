@@ -13,7 +13,7 @@ export default function Terms() {
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4" style={{ fontFamily: "'Montserrat', sans-serif" }}>
             Terms &amp; Conditions
           </h1>
-          <p className="text-white/70 text-lg">Last updated: April 25, 2026</p>
+          <p className="text-white/70 text-lg">Last updated: December 8, 2026</p>
         </div>
       </section>
 
@@ -87,6 +87,7 @@ export default function Terms() {
             <p><strong>Opt-Out:</strong> You may opt out of receiving text messages at any time by replying <strong>STOP</strong> to any text message received from Pell Solar Inc. After sending STOP, you will receive one final confirmation message confirming your opt-out. You will not receive further SMS messages unless you re-enroll.</p>
             <p><strong>Help:</strong> For help or questions about the SMS program, reply <strong>HELP</strong> to any text message received from Pell Solar. You will receive a response: &ldquo;Pell Solar: For assistance, call (866) 646-8499 or (714) 455-3401 (CA) or email info@pellsolar.com. Reply STOP to opt out. Msg &amp; data rates may apply. Msg frequency varies.&rdquo;</p>
             <p><strong>Supported Carriers:</strong> Supported carriers include but are not limited to AT&amp;T, Verizon, T-Mobile, Sprint, U.S. Cellular, and other major US wireless carriers. Carriers are not liable for delayed or undelivered messages.</p>
+            <p><strong>Marketing Text Messages (Separate, Optional Program):</strong> Separately from the project and service updates described above, Pell Solar Inc. offers an optional marketing text message program: offers, promotions, seasonal specials and referral program news from Pell Solar. You are enrolled only if you choose to be, in one of two ways: (1) by checking the separate, optional &ldquo;marketing text messages&rdquo; box on our forms at pellsolar.com/get-quote or pellsolar.com/solar-repair, or (2) by texting <strong>JOIN</strong> to (909) 366-5594. That box is never pre-checked, is separate from the project-update consent, and is not required to submit a form, get a quote, request service or buy anything. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to any marketing text to opt out at any time. Reply <strong>HELP</strong> for help, or contact us at (866) 646-8499 or info@pellsolar.com. Consent to receive marketing text messages is not a condition of purchasing any goods or services. Mobile phone numbers and marketing text opt-in data and consent are not sold, rented or shared with third parties or affiliates for their marketing or promotional purposes.</p>
             <p><strong>Privacy:</strong> Pell Solar Inc. does not sell, rent, or share your mobile phone number or SMS opt-in data with third parties for marketing or promotional purposes. For complete details, see our <Link href="/privacy-policy">Privacy Policy</Link>.</p>
 
             <h2>13. Contact Us</h2>

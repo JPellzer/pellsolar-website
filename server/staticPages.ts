@@ -131,7 +131,7 @@ router.get("/terms-and-conditions", (_req, res) => {
   </div>
   <div class="hero">
     <h1>Terms &amp; Conditions</h1>
-    <p>Last updated: April 25, 2026</p>
+    <p>Last updated: December 8, 2026</p>
   </div>
   <div class="content">
 
@@ -225,6 +225,11 @@ router.get("/terms-and-conditions", (_req, res) => {
       <h3>Supported Carriers</h3>
       <p>Supported carriers include but are not limited to AT&amp;T, Verizon, T-Mobile, Sprint, U.S. Cellular, and other major US wireless carriers. Carriers are not liable for delayed or undelivered messages.</p>
 
+      <h3>Marketing Text Messages (Separate, Optional Program)</h3>
+      <p>Separately from the project and service updates described above, Pell Solar Inc. offers an optional marketing text message program: offers, promotions, seasonal specials and referral program news from Pell Solar. You are enrolled only if you choose to be, in one of two ways: (1) by checking the separate, optional &ldquo;marketing text messages&rdquo; box on our forms at pellsolar.com/get-quote or pellsolar.com/solar-repair, or (2) by texting <strong>JOIN</strong> to (909) 366-5594. That box is never pre-checked, is separate from the project-update consent, and is not required to submit a form, get a quote, request service or buy anything.</p>
+      <p>Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to any marketing text to opt out at any time. Reply <strong>HELP</strong> for help, or contact us at (866) 646-8499 or info@pellsolar.com. Consent to receive marketing text messages is not a condition of purchasing any goods or services.</p>
+      <p>Mobile phone numbers and marketing text opt-in data and consent are not sold, rented or shared with third parties or affiliates for their marketing or promotional purposes.</p>
+
       <h3>Privacy</h3>
       <p>Pell Solar Inc. does not sell, rent, or share your mobile phone number or SMS opt-in data with third parties for marketing or promotional purposes. For complete details, see our <a href="/privacy-policy">Privacy Policy</a>.</p>
     </div>
@@ -263,7 +268,7 @@ router.get("/privacy-policy", (_req, res) => {
   </div>
   <div class="hero">
     <h1>Privacy Policy</h1>
-    <p>Last updated: April 25, 2026</p>
+    <p>Last updated: December 8, 2026</p>
   </div>
   <div class="content">
 
@@ -300,7 +305,7 @@ router.get("/privacy-policy", (_req, res) => {
       <p>When you opt in to our SMS program, we collect your mobile phone number, first and last name, and your consent to receive text messages. Opt-in occurs when you check the SMS consent checkbox on our web forms at <a href="https://pellsolar.com/get-quote">pellsolar.com/get-quote</a> or <a href="https://pellsolar.com/solar-repair">pellsolar.com/solar-repair</a>, or when you provide verbal consent during a consultation.</p>
 
       <h3>How We Use SMS Data</h3>
-      <p>We use your mobile phone number solely to send you text messages related to your solar project, including but not limited to: appointment confirmations and reminders, site survey scheduling, installation updates, inspection scheduling, permit and utility status updates (including PTO), service updates, and general project communications. We do not use your phone number for telemarketing or unsolicited promotional messages.</p>
+      <p>We use your mobile phone number solely to send you text messages related to your solar project, including but not limited to: appointment confirmations and reminders, site survey scheduling, installation updates, inspection scheduling, permit and utility status updates (including PTO), service updates, and general project communications. We do not use your phone number for telemarketing. We send marketing or promotional text messages only to people who have separately opted in to them (see Marketing Text Messages below).</p>
 
       <h3>No Sharing of SMS Data</h3>
       <p>We do not sell, rent, share, or disclose your mobile phone number, SMS opt-in data, or any information collected in connection with our SMS program to any third parties for their marketing or promotional purposes. This includes but is not limited to lead generators, data brokers, and affiliate marketers. We may share your phone number only with our SMS service provider (Twilio) solely for the purpose of delivering text messages on our behalf.</p>
@@ -316,6 +321,11 @@ router.get("/privacy-policy", (_req, res) => {
 
       <h3>Help</h3>
       <p>For assistance with our SMS program, reply <strong>HELP</strong> to any message or contact us at <a href="tel:8666468499">(866) 646-8499</a> or <a href="mailto:info@pellsolar.com">info@pellsolar.com</a>.</p>
+
+      <h3>Marketing Text Messages (Separate, Optional)</h3>
+      <p>If you separately opt in to marketing text messages from Pell Solar - by checking the separate, optional &ldquo;marketing text messages&rdquo; box on our quote or service request form, or by texting <strong>JOIN</strong> to (909) 366-5594 - we use your mobile phone number to send you offers, promotions, seasonal specials and referral program news. We keep a record that you opted in, when, how (website checkbox or JOIN keyword) and the wording you agreed to. Opting in is optional and is never a condition of a quote, a service request or a purchase.</p>
+      <p>Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out at any time; reply <strong>HELP</strong> for help, or contact us at (866) 646-8499 or info@pellsolar.com.</p>
+      <p>No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Mobile phone numbers and text message opt-in data and consent are not sold, rented or shared with any third party for their marketing; they are shared only with our text message delivery provider (Twilio) so that it can deliver our messages.</p>
 
       <h3>Consent</h3>
       <p><strong>Consent to receive text messages is not a condition of purchasing any goods or services from Pell Solar Inc.</strong></p>
@@ -367,6 +377,94 @@ router.get("/privacy-policy", (_req, res) => {
       <a href="/terms-and-conditions">View Terms &amp; Conditions &rarr;</a>
       <a href="/">Back to Home</a>
     </div>
+  </div>
+` +
+    HTML_FOOT
+  );
+});
+
+/* ───────────────────────────────────────────────────────────────────
+   POWER REWARDS EXPLAINER - DRAFT, NOT PUBLISHED
+   /rewards answers only with the private preview key; without it the request falls through
+   to the normal "Page Not Found". It is not linked from anywhere, not in the sitemap and
+   tells search engines not to index it. To publish: remove the key check and the draft banner.
+─────────────────────────────────────────────────────────────────── */
+const REWARDS_PREVIEW_KEY = "e5cb619ec67b8fca35335320";
+router.get("/rewards", (req, res, next) => {
+  if (req.query.preview !== REWARDS_PREVIEW_KEY) return next();
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+  res.send(
+    staticHead("Pell Power Rewards - how it works (DRAFT)", "Draft, not published.", "/rewards", res.locals.cspNonce ?? "")
+      .replace("</head>", '<meta name="robots" content="noindex, nofollow" /></head>') +
+    `
+  <div class="header">
+    <a href="/">Pell Solar</a>
+    <span class="tagline">Let the Sun Shine In</span>
+  </div>
+  <div style="background:#b91c1c;color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:14px;">
+    DRAFT - NOT PUBLISHED. Private preview for review only. New enrollment is not open yet.
+  </div>
+  <div class="hero">
+    <h1>Pell Power Rewards: how it works</h1>
+    <p>Refer friends. Earn points. At 12 points, choose a battery expansion or $6,000.</p>
+  </div>
+  <div class="content">
+
+    <h2>The reward</h2>
+    <p>When you have <strong>12 available points</strong>, you choose one of two rewards:</p>
+    <ul>
+      <li><strong>A Tesla Powerwall 3 Expansion with standard installation</strong>, on an eligible, compatible Powerwall 3 system; or</li>
+      <li><strong>A $6,000 check.</strong></li>
+    </ul>
+    <p>Each reward uses 12 points. Points you have beyond 12 stay in your account.</p>
+
+    <h2>How you earn points</h2>
+    <p>You earn points when someone you introduced to Pell Solar has a qualifying project <strong>installed and paid for</strong>:</p>
+    <ul>
+      <li><strong>1 point</strong> - a battery-only project, or an eligible battery expansion for someone who already has a compatible battery.</li>
+      <li><strong>2 points</strong> - solar panels and a battery installed together.</li>
+    </ul>
+    <p>Examples of reaching 12 points: six solar-plus-battery projects; twelve battery or expansion projects; or a mix, such as four of each.</p>
+    <p><strong>An introduction by itself does not earn points.</strong> Sharing a name, a quote request or a signed contract is not enough. Points become available only after Pell Solar verifies that the installation is complete and payment has been received. Until then they show as pending.</p>
+
+    <h2>Who can take part</h2>
+    <ul>
+      <li>Adults (18 or older) in the areas where the program is offered.</li>
+      <li>Pell Solar customers and people who are not customers. <strong>You do not have to buy anything to join or to earn a reward.</strong></li>
+      <li>You must join the program and accept its terms before your referrals can earn points.</li>
+    </ul>
+
+    <h2>The steps</h2>
+    <ol>
+      <li><strong>Join online.</strong> Check that the program is available where you live, create your referral account and read the program terms.</li>
+      <li><strong>Share your personal link.</strong> Send it by text or email to friends and neighbors. They use your link to contact Pell Solar, which connects their project to your account. Ask them first, and tell them you may earn a reward.</li>
+      <li><strong>Follow your progress.</strong> Your account shows each referred project, your pending points and your available points.</li>
+      <li><strong>Request your reward.</strong> At 12 available points, ask for the expansion installation or the $6,000 check.</li>
+    </ol>
+    <p>You can use your account in a web browser; no app download is needed.</p>
+
+    <h2>Limits and fine print</h2>
+    <ul>
+      <li><strong>Expansion reward:</strong> requires a compatible Powerwall 3 system and a site review. The reward covers a standard installation. If your home needs extra work, that work is quoted separately and confirmed with you before anything is installed. The $6,000 check remains your alternative.</li>
+      <li><strong>Taxes:</strong> a cash reward or an installed reward may be taxable. Required tax documents must be received and verified before a reward is paid or installed.</li>
+      <li><strong>Verification:</strong> Pell Solar verifies completed installation and received payment for every referred project before its points count.</li>
+      <li><strong>One referrer per project:</strong> a referred project is credited to the first verified referrer.</li>
+      <li><strong>Introductions only:</strong> members do not quote, negotiate, sign or collect payment for Pell Solar.</li>
+      <li><strong>Earlier referral rewards:</strong> cash referral rewards already earned under earlier terms keep their original terms.</li>
+      <li><strong>Availability:</strong> offered only in participating areas. Eligibility and the full program terms apply.</li>
+      <li>Pell Solar administers this program. Tesla and Apple do not sponsor it.</li>
+    </ul>
+
+    <div class="sms-box">
+      <h2>Next step</h2>
+      <p><strong>New enrollment is being prepared and is not open yet.</strong> When it opens, you will be able to check availability and join at <a href="https://app.pellsolar.com/power-rewards.html">app.pellsolar.com/power-rewards.html</a>.</p>
+      <p>Already have a Pell Solar referral account? <a href="https://app.pellsolar.com/app">Sign in to see your referrals</a>.</p>
+      <p>Questions: <a href="tel:8666468499">(866) 646-8499</a> or <a href="mailto:info@pellsolar.com">info@pellsolar.com</a>.</p>
+    </div>
+
+    <p style="font-size:13px;color:#6b7280;">Pell Solar Inc. &bull; CA CSLB #949122 &bull; 1326 Monte Vista Ave #7, Upland, CA 91786</p>
   </div>
 ` +
     HTML_FOOT
