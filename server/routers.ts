@@ -1,6 +1,5 @@
 import { z } from "zod";
-// Wording version of the marketing-texts checkbox (client/src/components/MarketingTextConsent.tsx)
-const MARKETING_TEXT_VERSION = "marketing-sms-2026-12";
+import { quoteConsent, repairConsent, postSmsUpdatesConsent } from "./contactConsent";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -282,11 +281,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
       monthly_bill: monthlyBillNum,
       interest: input.interestType || undefined,
       utm_data: { ...input.utmData, event_id: 'website-lead-' + id },
-      lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: { sms: input.smsConsent ?? null, automated_calls: input.automatedCallConsent ?? null,
-        // only a real tick is sent; the CRM stores it as a marketing-text opt-in (source, time, wording version)
-        marketing_sms: input.marketingSmsConsent === true ? true : undefined, marketing_text_version: input.marketingSmsConsent === true ? MARKETING_TEXT_VERSION : undefined,
-        recorded_at: new Date().toISOString(), text_version: 'quote-sms-2026-11',
-        source: 'website_quote' } },
+      lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: quoteConsent(input) },
       visitor_ip: visitorIp,
       user_agent: getRequestHeader(ctx.req, "user-agent"),
       referrer: getRequestHeader(ctx.req, "referer"),
@@ -397,6 +392,27 @@ export const appRouter = router({
   }),
 
   // ─── Lead procedures ───────────────────────────────────────────────────────
+  // ─── /sms-updates: the consent tick goes to the CRM (consent only - no lead, no alert) ───
+  smsUpdates: router({
+    optIn: publicProcedure
+      .input(z.object({
+        firstName: z.string().min(1).max(80),
+        lastName: z.string().min(1).max(80),
+        phone: z.string().min(7).max(30),
+        email: z.string().email().max(200),
+        consent: z.literal(true),
+        honeypot: z.string().max(200).default(""),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        runSpamChecks(ctx.req, { honeypot: input.honeypot, phone: input.phone });
+        const digits = input.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+        if (digits.length !== 10) throw new TRPCError({ code: "BAD_REQUEST", message: "Please enter a valid 10-digit mobile number." });
+        const result = await postSmsUpdatesConsent({ firstName: input.firstName.trim(), lastName: input.lastName.trim(), phone: digits, email: input.email.trim() });
+        if (!result.success) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "We could not save your sign-up. Please try again, or call (866) 646-8499." });
+        return { success: true };
+      }),
+  }),
+
   leads: router({
     // Public: submit a new lead
     create: publicProcedure.input(CreateLeadSchema).mutation(saveQuoteLead),
@@ -666,6 +682,8 @@ export const appRouter = router({
         diagnosisOutcome: z.enum(["helped", "need_help", "unknown"]).optional(),
         // Separate, optional marketing-texts checkbox on the repair form
         marketingSmsConsent: z.boolean().optional(),
+        // The repair form's project-updates checkbox
+        smsConsent: z.boolean().optional(),
         photoKeys: z.array(z.string()).optional(),
         // Honeypot field — hidden from humans, bots may fill it
         honeypot: z.string().max(200).default(""),
@@ -817,10 +835,8 @@ export const appRouter = router({
             aiDiagnostic: input.aiDiagnosis || "",
             // Photo URLs for CRM file attachment
             photoFiles: photoUrls.length > 0 ? photoUrls : undefined,
-            // only a real tick is sent; the CRM stores it as a marketing-text opt-in
-            contact_consent: input.marketingSmsConsent === true && input.phone
-              ? { marketing_sms: true, text_version: MARKETING_TEXT_VERSION, recorded_at: new Date().toISOString(), source: 'website_repair' }
-              : undefined,
+            // consent ticks (project-update texts and/or marketing texts); only real ticks are sent
+            contact_consent: repairConsent(input),
           };
           crmResult = await postToCrm({first_name:input.firstName,last_name:input.lastName || '',type:'service_call',service_intake:servicePayload});
         } catch (e) {

@@ -261,6 +261,7 @@ export default function SolarRepair() {
       aiDiagnosis: diagnosis || undefined,
       diagnosisOutcome: "need_help",
       marketingSmsConsent,
+      smsConsent,
       photoKeys: photoKeys.length > 0 ? photoKeys : undefined,
       honeypot: contact.honeypot,
       form_loaded_at: formLoadedAt,
