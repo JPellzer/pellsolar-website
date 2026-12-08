@@ -1,4 +1,6 @@
 import { z } from "zod";
+// Wording version of the marketing-texts checkbox (client/src/components/MarketingTextConsent.tsx)
+const MARKETING_TEXT_VERSION = "marketing-sms-2026-12";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -135,6 +137,8 @@ async function getCrmBillFiles(
 
 const CreateLeadSchema = z.object({
   smsConsent: z.boolean().optional(),
+  // Separate, optional marketing-texts checkbox (never required, never pre-ticked)
+  marketingSmsConsent: z.boolean().optional(),
   automatedCallConsent: z.boolean().optional(),
   projectGoal: z.string().max(200).optional(),
   projectTimeframe: z.string().max(100).optional(),
@@ -279,6 +283,8 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
       interest: input.interestType || undefined,
       utm_data: { ...input.utmData, event_id: 'website-lead-' + id },
       lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: { sms: input.smsConsent ?? null, automated_calls: input.automatedCallConsent ?? null,
+        // only a real tick is sent; the CRM stores it as a marketing-text opt-in (source, time, wording version)
+        marketing_sms: input.marketingSmsConsent === true ? true : undefined, marketing_text_version: input.marketingSmsConsent === true ? MARKETING_TEXT_VERSION : undefined,
         recorded_at: new Date().toISOString(), text_version: 'quote-sms-2026-11',
         source: 'website_quote' } },
       visitor_ip: visitorIp,
@@ -658,6 +664,8 @@ export const appRouter = router({
         errorCode: z.string().optional(),
         aiDiagnosis: z.string().optional(),
         diagnosisOutcome: z.enum(["helped", "need_help", "unknown"]).optional(),
+        // Separate, optional marketing-texts checkbox on the repair form
+        marketingSmsConsent: z.boolean().optional(),
         photoKeys: z.array(z.string()).optional(),
         // Honeypot field — hidden from humans, bots may fill it
         honeypot: z.string().max(200).default(""),
@@ -809,6 +817,10 @@ export const appRouter = router({
             aiDiagnostic: input.aiDiagnosis || "",
             // Photo URLs for CRM file attachment
             photoFiles: photoUrls.length > 0 ? photoUrls : undefined,
+            // only a real tick is sent; the CRM stores it as a marketing-text opt-in
+            contact_consent: input.marketingSmsConsent === true && input.phone
+              ? { marketing_sms: true, text_version: MARKETING_TEXT_VERSION, recorded_at: new Date().toISOString(), source: 'website_repair' }
+              : undefined,
           };
           crmResult = await postToCrm({first_name:input.firstName,last_name:input.lastName || '',type:'service_call',service_intake:servicePayload});
         } catch (e) {

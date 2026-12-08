@@ -1,4 +1,5 @@
 import { recordLeadSubmission } from "@/lib/leadConversion";
+import MarketingTextConsent from "@/components/MarketingTextConsent";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -38,6 +39,7 @@ interface FormData {
   billFileUrl: string;
   billFileName: string;
   smsConsent: boolean;
+  marketingSmsConsent: boolean;
   automatedCallConsent: boolean;
   companyWebsite: string;
   honeypot: string;
@@ -365,6 +367,7 @@ export default function QuotePage() {
     firstName: "", lastName: "", email: "", phone: "", address: "", city: "", state: "",
     billFile: null, billFileKey: "", billFileUrl: "", billFileName: "",
     smsConsent: false,
+    marketingSmsConsent: false,
     automatedCallConsent: false,
     companyWebsite: "",
     honeypot: "",
@@ -458,6 +461,7 @@ export default function QuotePage() {
     }
     createLead.mutate({
       smsConsent: form.smsConsent,
+      marketingSmsConsent: form.marketingSmsConsent,
       automatedCallConsent: form.automatedCallConsent,
       firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone,
       address: form.address, city: form.city || undefined, state: form.state || undefined, zip: form.zipCode || undefined,
@@ -1059,6 +1063,7 @@ export default function QuotePage() {
                           <span style={{ display: "block", marginTop: "3px", color: "#6b7280", fontSize: "11px" }}>Consent is not required to receive a quote or purchase services.</span>
                         </label>
                       </div>
+                      <MarketingTextConsent id="quote-details-marketing-texts" checked={form.marketingSmsConsent ?? false} onChange={v => update({ marketingSmsConsent: v })} />
                       <ActionBtn onClick={handleSubmit} disabled={!canSubmit || createLead.isPending || uploading}>
                         {createLead.isPending || uploading ? "Submitting..." : "Submit My Quote"}
                       </ActionBtn>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import MarketingTextConsent from "@/components/MarketingTextConsent";
 import { Link } from "wouter";
 import { Phone, Wrench, AlertTriangle, CheckCircle, Shield, Zap, Settings, Bug, ChevronDown, ChevronUp, Loader2, Bot, ArrowRight, Image, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -55,6 +56,7 @@ export default function SolarRepair() {
   const [contact, setContact] = useState({ lastName: "", phone: "", address: "", honeypot: "" });
   const [formLoadedAt] = useState(Date.now());
   const [smsConsent, setSmsConsent] = useState(false);
+  const [marketingSmsConsent, setMarketingSmsConsent] = useState(false);
 
   const diagnose = trpc.service.diagnose.useMutation({
     onSuccess: (data) => {
@@ -258,6 +260,7 @@ export default function SolarRepair() {
       errorCode: errorCode || undefined,
       aiDiagnosis: diagnosis || undefined,
       diagnosisOutcome: "need_help",
+      marketingSmsConsent,
       photoKeys: photoKeys.length > 0 ? photoKeys : undefined,
       honeypot: contact.honeypot,
       form_loaded_at: formLoadedAt,
@@ -821,6 +824,8 @@ export default function SolarRepair() {
                         <span className="block mt-1 text-gray-400 text-[11px]">Consent is not required to request service.</span>
                       </label>
                     </div>
+
+                    <MarketingTextConsent id="service-marketing-texts" checked={marketingSmsConsent} onChange={setMarketingSmsConsent} />
 
                     <button type="submit" disabled={isSubmitting} className="w-full btn-green text-lg py-4 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                       {isSubmitting ? <><Loader2 size={18} className="animate-spin" /> Submitting…</> : "SUBMIT SERVICE REQUEST"}
