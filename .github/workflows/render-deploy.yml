@@ -28,5 +28,5 @@ jobs:
           cache: npm
       - run: npm ci --legacy-peer-deps
       - run: npm run check
-      - run: npm test -- server/solarAssistant.test.ts server/solarAssistantKnowledge.test.ts
+      - run: npm test -- server/solarAssistant.test.ts server/solarAssistantKnowledge.test.ts server/leads.test.ts server/attribution.test.ts server/leadConversion.test.ts server/seo.test.ts
       - run: npm run build
