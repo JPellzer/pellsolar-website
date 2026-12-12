@@ -72,6 +72,7 @@ const UtmDataSchema = z.object({
   utm_campaign: z.string().optional(),
   utm_content: z.string().optional(),
   utm_term: z.string().optional(),
+  oppref: z.string().max(512).optional(),
   gclid: z.string().max(512).optional(),
   fbclid: z.string().max(512).optional(), fbc: z.string().max(512).optional(),
   fbp: z.string().max(512).optional(), gbraid: z.string().max(512).optional(),

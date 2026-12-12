@@ -81,6 +81,11 @@ const pageMeta: Record<string, Pick<SeoMeta, "title" | "description" | "canonica
       "Pell Solar designs and installs solar panels, home batteries, and EV charging for homeowners in Southern California and Idaho. Get a free custom quote.",
     canonicalPath: "/",
   },
+  "/home-energy": {
+    title: "Solar & Tesla Powerwall 3 | Pell Solar",
+    description: "Explore solar, battery backup and Tesla Powerwall 3 with Pell Solar. Compare available cash, financing and lease options and request a free consultation.",
+    canonicalPath: "/home-energy",
+  },
   "/get-quote": {
     title: "Get a Free Solar Quote | Pell Solar",
     description:

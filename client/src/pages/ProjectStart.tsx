@@ -11,11 +11,11 @@ import AddressAutocomplete from '@/components/AddressAutocomplete';
 import { isUsPhone, PHONE_REQUIRED_MESSAGE } from '@shared/contactValidation';
 
 type Interest = 'solar' | 'battery' | 'solar_battery';
-export default function ProjectStart() {
+export default function ProjectStart({embedded = false, defaultInterest = ''}: {embedded?: boolean; defaultInterest?: Interest|''} = {}) {
   const search = useSearch();
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
-  const intent = params.get('interest');
+  const intent = params.get('interest') || defaultInterest;
   const [interest, setInterest] = useState<Interest|''>(intent === 'battery' || intent === 'solar' || intent === 'solar_battery' ? intent : '');
   const [step, setStep] = useState(1);
   const formElement = useRef<HTMLFormElement>(null);
@@ -64,10 +64,12 @@ export default function ProjectStart() {
       formSeconds:Math.floor((Date.now()-started.current)/1000), pageUrl:window.location.href, turnstileToken:token || undefined });
   }
   const field = 'w-full mt-2 rounded-lg border border-slate-300 px-3 py-3 bg-white text-slate-900';
-  return <><Navbar/><main className="bg-slate-50 pt-32 pb-12 px-4 min-h-[70vh]">
+  const Container = embedded ? 'section' : 'main';
+  const Heading = embedded ? 'h2' : 'h1';
+  return <>{!embedded && <Navbar/>}<Container className={embedded ? "bg-slate-50 py-10 px-4" : "bg-slate-50 pt-32 pb-12 px-4 min-h-[70vh]"}>
     <div className="max-w-3xl mx-auto">
       <p className="text-sm font-bold text-sky-700 mb-3">PELL SOLAR · CALIFORNIA & IDAHO</p>
-      <h1 className="text-3xl md:text-5xl font-extrabold text-[#0B1D51]">Tell us about your project</h1>
+      <Heading className="text-3xl md:text-5xl font-extrabold text-[#0B1D51]">{embedded ? "Let’s talk about your home" : "Tell us about your project"}</Heading>
       <p className="text-lg text-slate-600 mt-4 mb-7">Tell us what matters. We’ll review your home and explain the equipment, price and payment options that fit.</p>
       <p className="mb-5">Need a repair? <Link className="text-sky-700 underline font-semibold" href="/solar-repair">Start a service request</Link>.</p>
       <form ref={formElement} onSubmit={submit} className="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
@@ -123,5 +125,5 @@ export default function ProjectStart() {
         <p className="mt-4 text-xs text-slate-500">No obligation. Equipment and pricing depend on your home, utility and project scope.</p>
       </form>
     </div>
-  </main><Footer/></>;
+  </Container>{!embedded && <Footer/>}</>;
 }

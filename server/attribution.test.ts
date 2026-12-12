@@ -46,3 +46,18 @@ describe("session attribution", () => {
     expect(deriveLeadSource("quote-page", {})).toBe("quote-page");
   });
 });
+
+describe('ChatGPT paid attribution', () => {
+  it('keeps the paid campaign and click reference through navigation without borrowing a prior Google click', () => {
+    const storage = new MemorySessionStorage();
+    captureAttribution('?utm_source=google&utm_campaign=old&gclid=OLD', storage);
+    captureAttribution('?utm_source=chatgpt&utm_medium=paid&utm_campaign=home_energy&utm_content=powerwall&oppref=opaque-original', storage);
+    const result = captureAttribution('', storage);
+    expect(result).toEqual({utm_source:'chatgpt',utm_medium:'paid',utm_campaign:'home_energy',utm_content:'powerwall',oppref:'opaque-original'});
+    expect(deriveLeadSource('quote',result)).toBe('chatgpt-ads');
+  });
+  it('does not classify organic ChatGPT referrals as paid ads', () => {
+    expect(deriveLeadSource('quote',{utm_source:'chatgpt',utm_medium:'referral'})).toBe('chatgpt');
+    expect(deriveLeadSource('quote',{oppref:'paid-click'})).toBe('chatgpt-ads');
+  });
+});
