@@ -23,7 +23,7 @@ export default function HomeEnergy() {
           <a href="#consultation" className="inline-block mt-7 rounded-xl bg-[#FED44D] text-[#0B1D51] font-extrabold px-7 py-4">Request a free consultation</a>
           <p className="text-sm text-white/80 mt-4">No obligation · Southern California & Idaho’s Treasure Valley</p>
         </div>
-        <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition: solarPhoto ? 'center' : 'center 65%'}} src={solarPhoto ? '/marketing/pell-rooftop-solar-installation.jpg' : '/marketing/pell-tesla-battery-installation.jpg'} alt={solarPhoto ? 'Rooftop solar panels installed by Pell Solar' : 'Tesla battery installation by Pell Solar on an exterior stucco wall'}/><figcaption className="text-sm text-white/75 mt-3">{solarPhoto ? 'A Pell Solar rooftop installation.' : 'A Pell Solar Tesla battery installation.'}</figcaption></figure>
+        <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition: solarPhoto ? 'center' : 'center 80%'}} src={solarPhoto ? '/marketing/pell-rooftop-solar-installation.jpg' : '/marketing/pell-tesla-battery-installation.jpg'} alt={solarPhoto ? 'Rooftop solar panels installed by Pell Solar' : 'Two Tesla batteries installed by Pell Solar on an exterior stucco wall'}/><figcaption className="text-sm text-white/75 mt-3">{solarPhoto ? 'A Pell Solar rooftop installation.' : 'A Pell Solar Tesla battery installation.'}</figcaption></figure>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 py-10" aria-label="Your home energy options">
