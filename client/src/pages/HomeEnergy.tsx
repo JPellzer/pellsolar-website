@@ -25,10 +25,10 @@ export default function HomeEnergy() {
           <a href="#consultation" className="inline-block mt-7 rounded-xl bg-[#FED44D] text-[#0B1D51] font-extrabold px-7 py-4">Request a free consultation</a>
           <p className="text-sm text-white/80 mt-4">No obligation · Southern California & Idaho’s Treasure Valley</p>
         </div>
-        {topic === 'all' ? <div className="grid grid-cols-2 gap-4">
-          <figure><img className="w-full h-[280px] md:h-[380px] object-cover rounded-2xl" src="/marketing/pell-rooftop-solar-installation.jpg" alt="Rooftop solar panels installed by Pell Solar"/><figcaption className="text-sm text-white/90 mt-3">Solar installations</figcaption></figure>
-          <figure><img className="w-full h-[280px] md:h-[380px] object-cover rounded-2xl" style={{objectPosition:'60% 80%'}} src="/marketing/pell-tesla-battery-installation.jpg" alt="Two Tesla batteries installed by Pell Solar"/><figcaption className="text-sm text-white/90 mt-3">Tesla battery storage</figcaption></figure>
-        </div> : <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition: solarPhoto ? 'center' : 'center 80%'}} src={solarPhoto ? '/marketing/pell-rooftop-solar-installation.jpg' : '/marketing/pell-tesla-battery-installation.jpg'} alt={solarPhoto ? 'Rooftop solar panels installed by Pell Solar' : 'Two Tesla batteries installed by Pell Solar on an exterior stucco wall'}/><figcaption className="text-sm text-white/75 mt-3">{solarPhoto ? 'A Pell Solar rooftop installation.' : 'A Pell Solar Tesla battery installation.'}</figcaption></figure>}
+        {topic === 'all' || solarPhoto ? <figure>
+          <img className="w-full h-auto rounded-2xl" width={2752} height={1536} src="/manus-storage/solar-home-main-v2_0ad97127.jpg" alt="Home with rooftop solar, battery storage and an electric vehicle"/>
+          <figcaption className="text-sm text-white/90 mt-3">Solar and battery storage for your home.</figcaption>
+        </figure> : <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition:'center 80%'}} src="/marketing/pell-tesla-battery-installation.jpg" alt="Two Tesla batteries installed by Pell Solar on an exterior stucco wall"/><figcaption className="text-sm text-white/75 mt-3">A Pell Solar Tesla battery installation.</figcaption></figure>}
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 py-10" aria-label="Your home energy options">
