@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import ProjectStart from './ProjectStart';
 
 const messages = {
+  all: {title: 'Solar & Battery Storage. Installed by Pell Solar.', intro: 'New solar systems, Tesla Powerwall 3 and battery upgrades. We’ll help you compare equipment for your home and explain cash purchase, financing and available lease options.', interest: 'solar_battery' as const},
   battery: {title: 'More backup. More control over your home’s energy.', intro: 'Explore battery storage for outage protection and evening energy use. Pell Solar designs and installs systems around your home, your existing equipment and the things you want to keep running.', interest: 'battery' as const},
   powerwall: {title: 'Tesla Powerwall 3. Installed by Pell Solar.', intro: 'Add battery backup to your home or pair Powerwall 3 with a new solar system. Our team will check compatibility, explain your backup options and prepare a clear installation proposal.', interest: 'battery' as const},
   solar: {title: 'Solar designed around your home and your energy needs.', intro: 'Explore a new solar installation, with or without battery storage. We’ll review your electricity use, roof and utility rate to help you compare a system and payment options that fit.', interest: 'solar_battery' as const},
@@ -11,8 +12,9 @@ const messages = {
 };
 export default function HomeEnergy() {
   const params = new URLSearchParams(useSearch());
-  const topic = params.get('topic') || 'powerwall';
-  const message = messages[topic as keyof typeof messages] || messages.powerwall;
+  const requestedTopic = params.get('topic') || 'all';
+  const topic = requestedTopic in messages ? requestedTopic : 'all';
+  const message = messages[topic as keyof typeof messages] || messages.all;
   const solarPhoto = topic === 'solar' || topic === 'lease';
   return <><Navbar/><main className="pt-24 bg-white text-[#0B1D51]">
     <section className="bg-[#0B1D51] text-white px-5 py-12 md:py-16">
@@ -23,7 +25,10 @@ export default function HomeEnergy() {
           <a href="#consultation" className="inline-block mt-7 rounded-xl bg-[#FED44D] text-[#0B1D51] font-extrabold px-7 py-4">Request a free consultation</a>
           <p className="text-sm text-white/80 mt-4">No obligation · Southern California & Idaho’s Treasure Valley</p>
         </div>
-        <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition: solarPhoto ? 'center' : 'center 80%'}} src={solarPhoto ? '/marketing/pell-rooftop-solar-installation.jpg' : '/marketing/pell-tesla-battery-installation.jpg'} alt={solarPhoto ? 'Rooftop solar panels installed by Pell Solar' : 'Two Tesla batteries installed by Pell Solar on an exterior stucco wall'}/><figcaption className="text-sm text-white/75 mt-3">{solarPhoto ? 'A Pell Solar rooftop installation.' : 'A Pell Solar Tesla battery installation.'}</figcaption></figure>
+        {topic === 'all' ? <div className="grid grid-cols-2 gap-4">
+          <figure><img className="w-full h-[280px] md:h-[380px] object-cover rounded-2xl" src="/marketing/pell-rooftop-solar-installation.jpg" alt="Rooftop solar panels installed by Pell Solar"/><figcaption className="text-sm text-white/90 mt-3">Solar installations</figcaption></figure>
+          <figure><img className="w-full h-[280px] md:h-[380px] object-cover rounded-2xl" style={{objectPosition:'60% 80%'}} src="/marketing/pell-tesla-battery-installation.jpg" alt="Two Tesla batteries installed by Pell Solar"/><figcaption className="text-sm text-white/90 mt-3">Tesla battery storage</figcaption></figure>
+        </div> : <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition: solarPhoto ? 'center' : 'center 80%'}} src={solarPhoto ? '/marketing/pell-rooftop-solar-installation.jpg' : '/marketing/pell-tesla-battery-installation.jpg'} alt={solarPhoto ? 'Rooftop solar panels installed by Pell Solar' : 'Two Tesla batteries installed by Pell Solar on an exterior stucco wall'}/><figcaption className="text-sm text-white/75 mt-3">{solarPhoto ? 'A Pell Solar rooftop installation.' : 'A Pell Solar Tesla battery installation.'}</figcaption></figure>}
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 py-10" aria-label="Your home energy options">
