@@ -132,6 +132,14 @@ describe('leads.createProject required project details', () => {
     expect(postToCrm).not.toHaveBeenCalled();
   });
 
+  it('forwards ChatGPT campaign and original click reference through the existing CRM intake', async () => {
+    vi.mocked(postToCrm).mockClear();
+    await appRouter.createCaller(makePublicCtx()).leads.createProject({...completeProject,
+      source:'chatgpt-ads',utmData:{utm_source:'chatgpt',utm_medium:'paid',utm_campaign:'home_energy',oppref:'fixture-original-click'}});
+    expect(postToCrm).toHaveBeenCalledWith(expect.objectContaining({source:'chatgpt-ads',
+      utm_data:expect.objectContaining({utm_campaign:'home_energy',oppref:'fixture-original-click'})}),42);
+  });
+
   it('saves the complete property and urgent timing with optional consents declined', async () => {
     const db = await import('./db');
     vi.mocked(db.createLead).mockClear();

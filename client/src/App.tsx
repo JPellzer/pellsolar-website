@@ -27,6 +27,7 @@ import { Toaster } from "sonner";
 import Home from "@/pages/Home";
 import ProjectStart from "@/pages/ProjectStart";
 import QuotePage from "@/pages/QuotePage";
+import HomeEnergy from "@/pages/HomeEnergy";
 import AboutUs from "@/pages/AboutUs";
 import Reviews from "@/pages/Reviews";
 import ScheduleCall from "@/pages/ScheduleCall";
@@ -110,7 +111,8 @@ export default function App() {
       <Switch>
         {/* Core */}
         <Route path="/" component={Home} />
-        <Route path="/get-quote" component={ProjectStart} />
+        <Route path="/home-energy" component={HomeEnergy} />
+        <Route path="/get-quote"><ProjectStart/></Route>
         <Route path="/get-quote/details" component={QuotePage} />
         <Route path="/referral-program" component={ReferralProgram} />
         <Route path="/refer" component={ReferralProgram} />
@@ -210,7 +212,7 @@ export default function App() {
           </div>
         </Route>
       </Switch>
-      {!currentPath.startsWith('/get-quote') && <LiveChatWidget />}
+      {!currentPath.startsWith('/get-quote') && currentPath !== '/home-energy' && <LiveChatWidget />}
     </>
   );
 }

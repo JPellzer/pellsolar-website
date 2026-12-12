@@ -72,6 +72,7 @@ export interface CrmLeadPayload {
     utm_campaign?: string;
     utm_content?: string;
     utm_term?: string;
+    oppref?: string;
     gclid?: string;
     fbclid?: string; fbc?: string; fbp?: string; gbraid?: string; wbraid?: string; click_id?: string; event_id?: string;
   };

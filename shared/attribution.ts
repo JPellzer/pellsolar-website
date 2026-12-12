@@ -7,6 +7,7 @@ export type AttributionData = {
   utm_content?: string;
   utm_term?: string;
   gclid?: string;
+  oppref?: string;
   fbclid?: string; fbc?: string; fbp?: string; gbraid?: string; wbraid?: string; click_id?: string;
 };
 
@@ -15,7 +16,7 @@ type SessionStorageLike = {
   setItem(key: string, value: string): void;
 };
 
-const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "fbc", "fbp", "gbraid", "wbraid", "click_id"] as const;
+const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "oppref", "gclid", "fbclid", "fbc", "fbp", "gbraid", "wbraid", "click_id"] as const;
 
 function clean(value: string | null | undefined) {
   const trimmed = typeof value === "string" ? value.trim() : undefined;
@@ -64,7 +65,10 @@ export function captureAttribution(search: string | URLSearchParams, storage = g
   }
   if (captured.fbclid && !captured.fbc) captured.fbc = 'fb.1.' + Date.now() + '.' + captured.fbclid;
   const existing = readSessionAttribution(storage);
-  const combined = { ...existing, ...captured };
+  // A new paid/UTM visit replaces the prior campaign as one unit. Never attach
+  // an older Google click or campaign to a later ChatGPT visit.
+  const newVisit = Boolean(captured.utm_source || captured.gclid || captured.gbraid || captured.wbraid || captured.fbclid || captured.click_id || captured.oppref);
+  const combined = newVisit ? captured : { ...existing, ...captured };
 
   if (storage && Object.keys(captured).length > 0) {
     try {
@@ -90,6 +94,8 @@ export function hasAttribution(data: AttributionData) {
 }
 
 export function deriveLeadSource(defaultSource: string, attribution?: AttributionData): string {
+  const source = clean(attribution?.utm_source)?.toLowerCase();
+  if (attribution?.oppref || (['chatgpt','openai','chatgpt-ads'].includes(source || '') && /^(paid|cpc|ppc|paid_search)$/i.test(attribution?.utm_medium || ''))) return 'chatgpt-ads';
   const gclid = clean(attribution?.gclid);
   const utmSource = clean(attribution?.utm_source);
   if (gclid || attribution?.gbraid || attribution?.wbraid || utmSource?.toLowerCase() === "google") return "google-ads";
