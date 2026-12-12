@@ -13,6 +13,7 @@ export default function HomeEnergy() {
   const params = new URLSearchParams(useSearch());
   const topic = params.get('topic') || 'powerwall';
   const message = messages[topic as keyof typeof messages] || messages.powerwall;
+  const solarPhoto = topic === 'solar' || topic === 'lease';
   return <><Navbar/><main className="pt-24 bg-white text-[#0B1D51]">
     <section className="bg-[#0B1D51] text-white px-5 py-12 md:py-16">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
@@ -22,7 +23,7 @@ export default function HomeEnergy() {
           <a href="#consultation" className="inline-block mt-7 rounded-xl bg-[#FED44D] text-[#0B1D51] font-extrabold px-7 py-4">Request a free consultation</a>
           <p className="text-sm text-white/80 mt-4">No obligation · Southern California & Idaho’s Treasure Valley</p>
         </div>
-        <figure><img className="w-full max-h-[460px] object-cover rounded-2xl" src="/manus-storage/powerwall-garage-finished_f3ce548a.webp" alt="Tesla Powerwall installed by Pell Solar in a residential garage"/><figcaption className="text-sm text-white/75 mt-3">A real Pell Solar battery installation.</figcaption></figure>
+        <figure><img className="w-full h-[380px] md:h-[460px] object-cover rounded-2xl" style={{objectPosition: solarPhoto ? 'center' : 'center 80%'}} src={solarPhoto ? '/marketing/pell-rooftop-solar-installation.jpg' : '/marketing/pell-tesla-battery-installation.jpg'} alt={solarPhoto ? 'Rooftop solar panels installed by Pell Solar' : 'Two Tesla batteries installed by Pell Solar on an exterior stucco wall'}/><figcaption className="text-sm text-white/75 mt-3">{solarPhoto ? 'A Pell Solar rooftop installation.' : 'A Pell Solar Tesla battery installation.'}</figcaption></figure>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 py-10" aria-label="Your home energy options">
