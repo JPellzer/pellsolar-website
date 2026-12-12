@@ -22,7 +22,7 @@ export default function HomeEnergy() {
           <a href="#consultation" className="inline-block mt-7 rounded-xl bg-[#FED44D] text-[#0B1D51] font-extrabold px-7 py-4">Request a free consultation</a>
           <p className="text-sm text-white/80 mt-4">No obligation · Southern California & Idaho’s Treasure Valley</p>
         </div>
-        <figure><img className="w-full max-h-[460px] object-cover rounded-2xl" src="/manus-storage/powerwall-garage-finished_f3ce548a.webp" alt="Tesla Powerwall installed by Pell Solar in a residential garage"/><figcaption className="text-sm text-white/75 mt-3">A real Pell Solar battery installation.</figcaption></figure>
+        <figure><img className="w-full max-h-[460px] object-cover rounded-2xl" src="/manus-storage/powerwall-exterior-finished_5ef809f3.webp" alt="Tesla Powerwall battery mounted on an exterior wall"/><figcaption className="text-sm text-white/75 mt-3">Tesla Powerwall home battery storage.</figcaption></figure>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-5 py-10" aria-label="Your home energy options">
