@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { intakeReady, recordIntakeFailure } from '../intakeHealth';
 import express from "express";
 import crypto from "crypto";
 import { createServer } from "http";
@@ -62,6 +63,10 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  app.get('/api/health/intake', async (_req, res) => {
+    const ready = await intakeReady();
+    res.set('Cache-Control', 'no-store').status(ready ? 200 : 503).json({ ready });
+  });
   registerStorageProxy(app);
   // 301 redirects from old WordPress URLs — must be before tRPC and static
   app.use(redirectsRouter);
@@ -75,6 +80,7 @@ async function startServer() {
     "/api/trpc",
     createExpressMiddleware({
       router: appRouter,
+      onError: ({ path, error }) => recordIntakeFailure(path, error.code),
       createContext,
     })
   );

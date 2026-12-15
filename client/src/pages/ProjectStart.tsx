@@ -1,3 +1,4 @@
+import { FormVerification, VerificationRetry } from "@/components/FormVerification";
 import { recordLeadSubmission } from "@/lib/leadConversion";
 import MarketingTextConsent from "@/components/MarketingTextConsent";
 import { useState, useRef, useCallback, useEffect } from 'react';
@@ -118,9 +119,9 @@ export default function ProjectStart({embedded = false, defaultInterest = ''}: {
           <MarketingTextConsent id="quote-marketing-texts" checked={form.marketingSmsConsent} onChange={v=>update('marketingSmsConsent',v)}/>
           <p className="text-xs text-slate-500">All of these choices are optional and are not required for a quote or purchase. <Link className="underline" href="/terms">Terms</Link> · <Link className="underline" href="/privacy-policy">Privacy policy</Link></p>
         </div>}
-        <div aria-hidden="true" style={{position:'absolute',left:'-10000px'}}><label>Company website<input tabIndex={-1} autoComplete="off" value={form.companyWebsite} onChange={e=>update('companyWebsite',e.target.value)}/></label></div>
+        <FormVerification value={form.companyWebsite} onChange={v=>update('companyWebsite',v)}/>
         <InvisibleTurnstile siteKey={security.data?.siteKey} onToken={onToken}/>
-        {submission.error && <p role="alert" className="text-red-700 my-4">We couldn’t save your request. Please try again or call us. Your information is still here.</p>}
+        {submission.error && form.companyWebsite.trim() ? <VerificationRetry clear={()=>{update('companyWebsite','');submission.reset();}}/> : submission.error && <p role="alert" className="text-red-700 my-4">We couldn’t save your request. Please try again or call us. Your information is still here.</p>}
         <div className="flex gap-4 items-center mt-7">{step===2 && <button type="button" className="underline" onClick={()=>setStep(1)}>Back</button>}<button type="submit" disabled={submission.isPending || (step===2 && Boolean(security.data?.siteKey) && !token)} className="rounded-xl bg-[#FED44D] px-7 py-4 font-extrabold text-[#0B1D51] disabled:opacity-50">{submission.isPending?'Saving your request…':step===1?'Next: address & contact':'Request my estimate'}</button></div>
         <p className="mt-4 text-xs text-slate-500">No obligation. Equipment and pricing depend on your home, utility and project scope.</p>
       </form>

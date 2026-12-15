@@ -1,3 +1,4 @@
+import { FormVerification, VerificationRetry } from "@/components/FormVerification";
 import { useState, useEffect, useRef } from "react";
 import MarketingTextConsent from "@/components/MarketingTextConsent";
 import { Link } from "wouter";
@@ -236,12 +237,6 @@ export default function SolarRepair() {
     }
     if (!contact.phone.trim()) {
       toast.error("Please enter a phone number.");
-      return;
-    }
-    // Client-side honeypot check (belt-and-suspenders before the server check)
-    if (contact.honeypot && contact.honeypot.trim().length > 0) {
-      // Silently succeed — bot doesn't know it was blocked
-      setStep("done");
       return;
     }
     submitCall.mutate({
@@ -761,20 +756,7 @@ export default function SolarRepair() {
                     <h3 className="text-white font-bold text-lg" style={{ fontFamily: "'Montserrat', sans-serif" }}>Your Contact Information</h3>
                   </div>
                   <form onSubmit={handleSubmitContact} className="p-8 space-y-5">
-                    {/* Honeypot — hidden from real users, bots fill it in */}
-                    <div style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-                      <label htmlFor="website_field">Website</label>
-                      <input
-                        type="text"
-                        id="website_field"
-                        name="honeypot"
-                        value={contact.honeypot}
-                        onChange={e => setContact(c => ({ ...c, honeypot: e.target.value }))}
-                        tabIndex={-1}
-                        aria-hidden="true"
-                        autoComplete="off"
-                      />
-                    </div>
+                    <FormVerification value={contact.honeypot} onChange={v=>setContact(c=>({...c,honeypot:v}))}/>
                     <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4">
                       <p className="text-sm text-gray-700"><strong>Name:</strong> {firstName} (email: {email})</p>
                       <p className="text-xs text-gray-500 mt-1">Contact info already collected for service guidance</p>
@@ -828,6 +810,7 @@ export default function SolarRepair() {
 
                     <MarketingTextConsent id="service-marketing-texts" checked={marketingSmsConsent} onChange={setMarketingSmsConsent} />
 
+                    {submitCall.error && contact.honeypot.trim() && <VerificationRetry clear={()=>{setContact(c=>({...c,honeypot:""}));submitCall.reset();}}/>}
                     <button type="submit" disabled={isSubmitting} className="w-full btn-green text-lg py-4 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                       {isSubmitting ? <><Loader2 size={18} className="animate-spin" /> Submitting…</> : "SUBMIT SERVICE REQUEST"}
                     </button>

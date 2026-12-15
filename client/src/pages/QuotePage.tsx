@@ -1,3 +1,4 @@
+import { FormVerification, VerificationRetry } from "@/components/FormVerification";
 import { recordLeadSubmission } from "@/lib/leadConversion";
 import MarketingTextConsent from "@/components/MarketingTextConsent";
 import { useState, useCallback, useEffect, useRef } from "react";
@@ -389,7 +390,7 @@ export default function QuotePage() {
     onError: (err) => {
       const msg = err?.message ?? "";
       if (msg.includes("rate") || msg.includes("Too many")) {
-        toast.error("You've already submitted recently. We'll be in touch soon!");
+        toast.error("Too many attempts. Please wait before trying again or call (714) 455-3401.");
       } else if (msg.includes("duplicate") || msg.includes("already")) {
         toast.error("Looks like you're already in our system! We'll be in touch soon.");
       } else if (msg === "Something went wrong, please try again.") {
@@ -979,30 +980,8 @@ export default function QuotePage() {
                   <div>
                     <StepHeading>Fill out this form and our team will reach out about your solar savings</StepHeading>
                     <div style={{ maxWidth: "480px", margin: "0 auto" }}>
-                      <input
-                        type="text"
-                        name="company_website"
-                        value={form.companyWebsite}
-                        onChange={e => update({ companyWebsite: e.target.value })}
-                        tabIndex={-1}
-                        autoComplete="off"
-                        aria-hidden="true"
-                        style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0 }}
-                      />
-                      {/* Honeypot field - hidden from humans, visible to bots */}
-                      <div style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-                        <label htmlFor="fax_field">Fax</label>
-                        <input
-                          type="text"
-                          id="fax_field"
-                          name="honeypot"
-                          value={form.honeypot}
-                          onChange={e => update({ honeypot: e.target.value })}
-                          tabIndex={-1}
-                          autoComplete="off"
-                          aria-hidden="true"
-                        />
-                      </div>
+                      <FormVerification value={form.companyWebsite} onChange={v=>update({companyWebsite:v})}/>
+                      <FormVerification secondary value={form.honeypot} onChange={v=>update({honeypot:v})}/>
                       <InvisibleTurnstile siteKey={turnstileConfig.data?.siteKey} onToken={onTurnstileToken} />
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
                         <div>
@@ -1064,6 +1043,7 @@ export default function QuotePage() {
                         </label>
                       </div>
                       <MarketingTextConsent id="quote-details-marketing-texts" checked={form.marketingSmsConsent ?? false} onChange={v => update({ marketingSmsConsent: v })} />
+                      {createLead.error && (form.companyWebsite.trim() || form.honeypot.trim()) && <VerificationRetry clear={()=>{update({companyWebsite:"",honeypot:""});createLead.reset();}}/>}
                       <ActionBtn onClick={handleSubmit} disabled={!canSubmit || createLead.isPending || uploading}>
                         {createLead.isPending || uploading ? "Submitting..." : "Submit My Quote"}
                       </ActionBtn>
