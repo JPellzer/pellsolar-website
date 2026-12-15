@@ -289,6 +289,7 @@ export function getSeoMeta(urlOrPath: string): SeoMeta {
   const canonicalAliases: Record<string, string> = {
     "/refer": "/power-rewards",
     "/upload-your-bill": "/upload-bill",
+    "/get-quote/details": "/get-quote",
     "/solar-california": "/california",
     "/solar-idaho": "/idaho",
     "/solar-panels": "/solar-panel-systems",

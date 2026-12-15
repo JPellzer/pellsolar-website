@@ -26,6 +26,12 @@ describe("getSeoMeta", () => {
     expect(meta.canonicalPath).toBe("/get-quote");
   });
 
+  it("serves direct detailed quote visits with the main quote canonical", () => {
+    const meta = getSeoMeta("/get-quote/details");
+    expect(meta.notFound).toBeUndefined();
+    expect(meta.canonicalPath).toBe("/get-quote");
+  });
+
   it("keeps public utility pages crawlable rather than classifying them as 404s", () => {
     for (const path of ["/upload-bill", "/referral-program", "/solar-demo", "/sms-updates"]) {
       const meta = getSeoMeta(path);
