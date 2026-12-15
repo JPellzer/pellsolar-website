@@ -1,3 +1,4 @@
+import { FormVerification, VerificationRetry } from "@/components/FormVerification";
 import { useState, useRef } from "react";
 import { useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
@@ -549,20 +550,7 @@ export default function UploadBill() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-sm space-y-6">
-              {/* Honeypot field - hidden from humans, visible to bots */}
-              <div style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
-                <label htmlFor="website_field">Website</label>
-                <input
-                  type="text"
-                  id="website_field"
-                  name="honeypot"
-                  value={form.honeypot}
-                  onChange={e => setForm(f => ({ ...f, honeypot: e.target.value }))}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                />
-              </div>
+              <FormVerification value={form.honeypot} onChange={v=>setForm(f=>({...f,honeypot:v}))}/>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2">First Name *</label>
@@ -768,7 +756,7 @@ export default function UploadBill() {
                 </div>
               )}
 
-              {error && (
+              {error && form.honeypot.trim() ? <VerificationRetry clear={()=>{setForm(f=>({...f,honeypot:""}));setError(null);}}/> : error && (
                 <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex gap-2 items-start">
                   <AlertTriangle size={16} className="text-red-500 mt-0.5 flex-shrink-0" />
                   <p className="text-red-700 text-sm">{error}</p>
