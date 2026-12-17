@@ -141,9 +141,16 @@ export default function Home() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-20 flex flex-col items-center gap-8 w-full text-center">
           {/* Headline — centered above widget, matching pellsolar.com */}
           <div className="text-white max-w-3xl">
-            <div className="inline-flex items-center gap-2 border border-white/40 text-white text-xs font-bold uppercase tracking-wider px-5 py-2 rounded-full mb-6">
-              Tesla Certified Installer · Family-Owned
-            </div>
+            <Link
+              href="/solar-zero"
+              className="group inline-flex max-w-full items-center gap-3 rounded-2xl sm:rounded-full border border-white/50 bg-[#0B1D51] py-2 pl-3 pr-4 sm:pr-5 mb-6 text-left text-white shadow-lg hover:bg-[#142f71] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#FED44D]"
+            >
+              <span className="rounded-full bg-[#FED44D] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0B1D51]">New</span>
+              <span className="text-sm sm:text-base font-bold leading-snug group-hover:underline underline-offset-4">
+                Explore Solar Zero for California homeowners
+              </span>
+              <ArrowRight className="shrink-0 text-[#FED44D]" size={20} aria-hidden="true" />
+            </Link>
             <h1 className="text-4xl md:text-5xl lg:text-[56px] font-extrabold leading-[1.1] mb-6" style={{ fontFamily: "'Montserrat', sans-serif" }}>
               Your Home Deserves Solar Done by People Who{" "}
               <span style={{ color: "#FED44D" }}>Actually Care</span>
