@@ -10,6 +10,7 @@ const REFERRAL_PAGE = "/power-rewards";
 const SERVICES_ITEMS = [
   { label: "Solar Systems", href: "/solar-panel-systems" },
   { label: "Financing", href: "/financing" },
+  { label: "Solar Zero (CA)", href: "/solar-zero" },
   { label: "Leasing", href: "/solar-lease" },
   { label: "Batteries", href: "/battery-backup" },
   { label: "EV Charging", href: "/ev-charging" },

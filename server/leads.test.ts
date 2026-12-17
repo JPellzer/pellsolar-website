@@ -132,6 +132,24 @@ describe('leads.createProject required project details', () => {
     expect(postToCrm).not.toHaveBeenCalled();
   });
 
+  it('labels Solar Zero in the existing staff alert and keeps the equipment and email campaign', async () => {
+    vi.mocked(postToCrm).mockClear();
+    await appRouter.createCaller(makePublicCtx()).leads.createProject({
+      ...completeProject, projectGoal: 'Solar Zero consultation', existingSolar: true,
+      smsConsent: true, automatedCallConsent: true, marketingSmsConsent: true,
+      utmData: {utm_medium: 'email', utm_campaign: 'solarzero'},
+    });
+    expect(postToCrm).toHaveBeenCalledTimes(1);
+    expect(postToCrm).toHaveBeenCalledWith(expect.objectContaining({
+      notes: 'Solar Zero consultation requested', interest: 'battery',
+      lead_details: expect.objectContaining({
+        goal: 'Solar Zero consultation',
+        contact_consent: expect.objectContaining({sms: true, automated_calls: false, marketing_sms: undefined}),
+      }),
+      utm_data: expect.objectContaining({utm_medium: 'email', utm_campaign: 'solarzero'}),
+    }), 42);
+  });
+
   it('forwards ChatGPT campaign and original click reference through the existing CRM intake', async () => {
     vi.mocked(postToCrm).mockClear();
     await appRouter.createCaller(makePublicCtx()).leads.createProject({...completeProject,

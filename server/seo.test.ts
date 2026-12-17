@@ -33,7 +33,7 @@ describe("getSeoMeta", () => {
   });
 
   it("keeps public utility pages crawlable rather than classifying them as 404s", () => {
-    for (const path of ["/upload-bill", "/referral-program", "/solar-demo", "/sms-updates"]) {
+    for (const path of ["/solar-zero", "/upload-bill", "/referral-program", "/solar-demo", "/sms-updates"]) {
       const meta = getSeoMeta(path);
       expect(meta.notFound).toBeUndefined();
       expect(meta.canonicalPath).toBe(path);

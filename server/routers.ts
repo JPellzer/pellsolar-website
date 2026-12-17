@@ -213,6 +213,10 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
   }
   const source = deriveLeadSource(input.source, input.utmData);
   // ─────────────────────────────────────────────────────────────────
+  // A fixed program label reaches the existing staff email without a second alert.
+  const solarZero = input.projectGoal === "Solar Zero consultation";
+  const leadNote = solarZero ? "Solar Zero consultation requested" :
+    (input.interestType === "other" && input.interestOtherText ? input.interestOtherText : undefined);
   const { id, isDuplicate } = await createLead({
     firstName: input.firstName,
     lastName: input.lastName,
@@ -233,7 +237,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
     billFileName: input.billFileName,
     billFiles: input.billFiles && input.billFiles.length > 0 ? input.billFiles : undefined,
     source,
-    notes: input.interestType === "other" && input.interestOtherText ? input.interestOtherText : undefined,
+    notes: leadNote,
   });
   const crmBillFileUrl = await getCrmBillFileUrl(input.billFileKey, input.billFileUrl);
   const crmBillFiles = await getCrmBillFiles(input.billFiles);
@@ -282,7 +286,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
       monthly_bill: monthlyBillNum,
       interest: input.interestType || undefined,
       utm_data: { ...input.utmData, event_id: 'website-lead-' + id },
-      lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: quoteConsent(input) },
+      lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: quoteConsent(solarZero ? { smsConsent: input.smsConsent, automatedCallConsent: false } : input) },
       visitor_ip: visitorIp,
       user_agent: getRequestHeader(ctx.req, "user-agent"),
       referrer: getRequestHeader(ctx.req, "referer"),
@@ -290,8 +294,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
       form_seconds: input.formSeconds,
       honeypot: input.companyWebsite,
       turnstile_ok: turnstileOk,
-      // notes carries free-text when interest is 'other'
-      notes: input.interestType === "other" && input.interestOtherText ? input.interestOtherText : undefined,
+      notes: leadNote,
     }, id);
     if (crmRes.deal_id) crmDealId = crmRes.deal_id;
     crmSuspect = crmRes.suspect === true;
@@ -318,7 +321,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
   // Notify owner (in-app)
   try {
     await notifyOwner({
-      title: "🚨 New Solar Lead — CRM did not confirm it",
+      title: solarZero ? "Solar Zero consultation — CRM did not confirm it" : "🚨 New Solar Lead — CRM did not confirm it",
       content: `The CRM did not confirm this lead (${crmFailReason}) — it may NOT be in the CRM. New lead from ${input.firstName} ${input.lastName} (${input.email}) via ${source}. Monthly bill: ${input.monthlyBillRange ?? "not specified"}. Interest: ${input.interestType}.`,
     });
   } catch (e) {
@@ -334,7 +337,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
       ev_charger: "EV Charger",
       other: "Other / Not Sure",
     };
-    const interestDisplay = interestLabel[input.interestType] ?? input.interestType;
+    const interestDisplay = (solarZero ? "Solar Zero consultation — " : "") + (interestLabel[input.interestType] ?? input.interestType);
 
     const cleanPhone = input.phone.replace(/\D/g, "");
     const formattedPhone = cleanPhone.length === 10

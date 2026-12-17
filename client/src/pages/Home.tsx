@@ -197,6 +197,26 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="solar-zero-heading" className="bg-[#eff8f4] text-[#0B1D51]">
+        <div className="mx-auto max-w-6xl px-6 py-10 md:py-14 grid md:grid-cols-[2fr_3fr] gap-7 md:gap-12 items-center">
+          <img loading="lazy" width="1680" height="938" className="w-full rounded-2xl"
+            src="/marketing/solar-zero-california-house.jpg"
+            alt="California home with rooftop solar and a battery beside the garage" />
+          <div>
+            <p className="font-bold tracking-widest uppercase text-sm text-emerald-800">Solar Zero · California</p>
+            <h2 id="solar-zero-heading" className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
+              Own solar and battery storage with no monthly system payment
+            </h2>
+            <p className="mt-4 leading-relaxed text-slate-700">
+              Eligible California homeowners can use a home equity agreement to install solar with a battery or add storage to existing panels. You repay the amount provided plus a share of your home’s increase in value when you sell, settle early or reach the end of the term. Utility bills still apply.
+            </p>
+            <Link href="/solar-zero" className="inline-flex mt-5 bg-[#FED44D] text-[#0B1D51] hover:bg-yellow-300 rounded-xl px-5 py-3 font-bold">
+              Explore Solar Zero →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ═══════════ REVIEW BADGES ═══════════ */}
       <section className="py-5 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-5">
