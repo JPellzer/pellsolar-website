@@ -286,7 +286,7 @@ async function saveQuoteLead({ input, ctx }: { input: z.output<typeof CreateLead
       monthly_bill: monthlyBillNum,
       interest: input.interestType || undefined,
       utm_data: { ...input.utmData, event_id: 'website-lead-' + id },
-      lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: quoteConsent(solarZero ? { ...input, automatedCallConsent: false } : input) },
+      lead_details: { goal: input.projectGoal, timeframe: input.projectTimeframe, contact_consent: quoteConsent(solarZero ? { smsConsent: input.smsConsent, automatedCallConsent: false } : input) },
       visitor_ip: visitorIp,
       user_agent: getRequestHeader(ctx.req, "user-agent"),
       referrer: getRequestHeader(ctx.req, "referer"),

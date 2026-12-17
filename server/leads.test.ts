@@ -136,7 +136,7 @@ describe('leads.createProject required project details', () => {
     vi.mocked(postToCrm).mockClear();
     await appRouter.createCaller(makePublicCtx()).leads.createProject({
       ...completeProject, projectGoal: 'Solar Zero consultation', existingSolar: true,
-      smsConsent: true, automatedCallConsent: true,
+      smsConsent: true, automatedCallConsent: true, marketingSmsConsent: true,
       utmData: {utm_medium: 'email', utm_campaign: 'solarzero'},
     });
     expect(postToCrm).toHaveBeenCalledTimes(1);
@@ -144,7 +144,7 @@ describe('leads.createProject required project details', () => {
       notes: 'Solar Zero consultation requested', interest: 'battery',
       lead_details: expect.objectContaining({
         goal: 'Solar Zero consultation',
-        contact_consent: expect.objectContaining({sms: true, automated_calls: false}),
+        contact_consent: expect.objectContaining({sms: true, automated_calls: false, marketing_sms: undefined}),
       }),
       utm_data: expect.objectContaining({utm_medium: 'email', utm_campaign: 'solarzero'}),
     }), 42);
