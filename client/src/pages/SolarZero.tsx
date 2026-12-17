@@ -99,7 +99,7 @@ export default function SolarZero() {
                 <p className="mt-4 leading-relaxed text-slate-700">
                   If you invested those savings each month, the account could
                   grow enough to cover your Solar Zero payoff and leave money
-                  for you. You choose what to do with the savings.
+                  for you. We can run the numbers using your electric bill and home value.
                 </p>
                 <a
                   className="inline-flex items-center gap-2 font-bold mt-5 underline underline-offset-4"
@@ -109,68 +109,25 @@ export default function SolarZero() {
                 </a>
               </div>
               <div className="rounded-3xl bg-white shadow-sm p-6 sm:p-8">
-                <h3 className="text-xl font-bold">
-                  What could $302 a month become?
-                </h3>
-                <p className="mt-2 text-sm text-slate-700">
-                  Over 15 years, you’d put in $54,360. The deposit stays the
-                  same every month, even if electric rates go up.
+                <h3 className="text-xl font-bold">One example after 15 years</h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                  Suppose you invest $302 each month at a hypothetical 8% annual
+                  return and your home grows in value by 1% a year.
                 </p>
-                <p className="mt-3 text-sm text-slate-700">
-                  With 1% annual home appreciation, the example Solar Zero
-                  payoff is <strong>$75,437</strong> in all three scenarios.
-                </p>
-                <table className="w-full mt-5 text-sm sm:text-base tabular-nums">
-                  <caption className="text-left font-bold mb-2">
-                    Hypothetical results after 15 years
-                  </caption>
-                  <thead className="text-slate-600 text-xs sm:text-sm">
-                    <tr>
-                      <th scope="col" className="text-left py-2">
-                        Annual
-                        <br />
-                        return
-                      </th>
-                      <th scope="col" className="text-right py-2">
-                        Account
-                        <br />
-                        balance
-                      </th>
-                      <th scope="col" className="text-right py-2">
-                        After
-                        <br />
-                        payoff
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      ["0%", "$54,360", "$21,077 short"],
-                      ["8%", "$104,504", "$29,067 left"],
-                      ["10%", "$125,170", "$49,733 left"],
-                    ].map(([rate, balance, net]) => (
-                      <tr key={rate} className="border-t border-slate-200">
-                        <th scope="row" className="py-3 text-left">
-                          {rate}
-                        </th>
-                        <td className="text-right">{balance}</td>
-                        <td
-                          className={
-                            rate === "0%"
-                              ? "text-right font-bold text-amber-900"
-                              : "text-right font-bold text-emerald-800"
-                          }
-                        >
-                          {net}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p className="text-sm mt-3 text-slate-600">
-                  Before taxes and fees. These returns are examples, not
-                  forecasts.
-                </p>
+                <dl className="mt-5 space-y-3 tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>Account balance</dt>
+                    <dd className="font-bold">$104,504</dd>
+                  </div>
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>Solar Zero payoff</dt>
+                    <dd className="font-bold">− $75,437</dd>
+                  </div>
+                  <div className="border-t border-emerald-200 pt-4 text-emerald-800">
+                    <dt className="font-semibold">Left after payoff, before taxes and fees</dt>
+                    <dd className="mt-1 text-4xl font-extrabold">$29,067</dd>
+                  </div>
+                </dl>
               </div>
             </div>
             <p className="mt-7 leading-relaxed text-slate-700">
@@ -186,7 +143,7 @@ export default function SolarZero() {
               <p className="mt-2 text-sm leading-relaxed">
                 We assumed a $650,000 appraisal, $48,889 provided by Solar Zero
                 and a $302 deposit at the end of each month for 15 years. The
-                deposits total $54,360. For each example, we divided the
+                deposits total $54,360. We divided the
                 hypothetical annual rate by 12 and compounded monthly. We
                 assumed no withdrawals, fees or taxes and rounded the results to
                 the nearest dollar. We subtracted the adjusted starting value of
