@@ -41,8 +41,8 @@ export default function ProjectStart({embedded = false, defaultInterest = '', so
   });
   function submit(event:React.FormEvent) {
     event.preventDefault();
-    if (!interest) return;
-    if (step === 1) {
+    if (!interest || submission.isPending) return;
+    if (!solarZero && step === 1) {
       setStep(2);
       window.gtag?.('event','quote_step',{step:2,interest});
       return;
@@ -70,13 +70,13 @@ export default function ProjectStart({embedded = false, defaultInterest = '', so
   return <>{!embedded && <Navbar/>}<Container className={embedded ? "bg-slate-50 py-10 px-4" : "bg-slate-50 pt-32 pb-12 px-4 min-h-[70vh]"}>
     <div className="max-w-3xl mx-auto">
       <p className="text-sm font-bold text-sky-700 mb-3">{solarZero ? "SOLAR ZERO · CALIFORNIA" : "PELL SOLAR · CALIFORNIA & IDAHO"}</p>
-      <Heading className="text-3xl md:text-5xl font-extrabold text-[#0B1D51]">{solarZero ? "Let’s talk about Solar Zero" : embedded ? "Let’s talk about your home" : "Tell us about your project"}</Heading>
-      <p className="text-lg text-slate-600 mt-4 mb-7">{solarZero ? "Request a call about your home. This won’t start an application or a credit check." : "Tell us what matters. We’ll review your home and explain the equipment, price and payment options that fit."}</p>
+      <Heading className="text-3xl md:text-5xl font-extrabold text-[#0B1D51]">{solarZero ? "Request a Solar Zero call" : embedded ? "Let’s talk about your home" : "Tell us about your project"}</Heading>
+      <p className="text-lg text-slate-600 mt-4 mb-7">{solarZero ? "Tell us about your home and a Pell Solar advisor will call you. This won’t start an application or a credit check." : "Tell us what matters. We’ll review your home and explain the equipment, price and payment options that fit."}</p>
       {!solarZero && <p className="mb-5">Need a repair? <Link className="text-sky-700 underline font-semibold" href="/solar-repair">Start a service request</Link>.</p>}
       <form ref={formElement} onSubmit={submit} className="scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
-        <p className="text-sm font-semibold text-slate-500 mb-2">Step {step} of 2 · {step === 1 ? 'Your project' : 'Your property & contact details'}</p>
+        {!solarZero && <p className="text-sm font-semibold text-slate-500 mb-2">Step {step} of 2 · {step === 1 ? 'Your project' : 'Your property & contact details'}</p>}
         <p className="text-sm text-slate-500 mb-5"><span className="text-red-700 font-bold">*</span> Required so we can review your project and reach you.</p>
-        {step === 1 ? <div className="space-y-5">
+        {(solarZero || step === 1) && <div className="space-y-5">
           <fieldset><legend className="font-bold mb-3">What would you like installed? <span aria-hidden="true" className="text-red-700">*</span></legend><div className={solarZero ? "grid sm:grid-cols-2 gap-3" : "grid sm:grid-cols-3 gap-3"}>
             {([['battery','Battery storage','A battery system without new panels'],['solar_battery','Solar + battery','New panels and battery storage'],['solar','Solar panels','New panels without a battery']] as const).filter(([value])=>!solarZero || value!=="solar").map(([value,title,detail])=>
               <label key={value} className={'cursor-pointer rounded-xl border-2 p-4 '+(interest===value?'border-sky-600 bg-sky-50':'border-slate-200')}>
@@ -84,14 +84,15 @@ export default function ProjectStart({embedded = false, defaultInterest = '', so
               </label>)}
           </div></fieldset>
           <div className="grid sm:grid-cols-2 gap-5">
-            <div><label className="font-medium">Project ZIP code <span aria-hidden="true" className="text-red-700">*</span><input className={field} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" aria-describedby="project-zip-help" value={form.zip} onChange={e=>update('zip',e.target.value)}/></label><p id="project-zip-help" className="text-xs text-slate-500 mt-2">We’ll ask for the full property address next.</p></div>
+            {!solarZero && <div><label className="font-medium">Project ZIP code <span aria-hidden="true" className="text-red-700">*</span><input className={field} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" aria-describedby="project-zip-help" value={form.zip} onChange={e=>update('zip',e.target.value)}/></label><p id="project-zip-help" className="text-xs text-slate-500 mt-2">We’ll ask for the full property address next.</p></div>}
             <label className="font-medium">Do you own the property? <span aria-hidden="true" className="text-red-700">*</span><select className={field} required value={form.ownership} onChange={e=>update('ownership',e.target.value)}><option value="">Choose one</option><option value="homeowner">Yes</option><option value="renter">No / helping the owner</option></select></label>
             <label className="font-medium">Already have solar? <span aria-hidden="true" className="text-red-700">*</span><select className={field} required value={form.existingSolar} onChange={e=>update('existingSolar',e.target.value)}><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></label>
-            <label className="font-medium">When are you considering this?<select className={field} value={form.timeframe} onChange={e=>update('timeframe',e.target.value)}><option value="">Choose one (optional)</option><option value="now">Right now / as soon as possible</option><option value="within_month">Within a month</option><option value="soon">1–3 months</option><option value="three_to_six_months">3–6 months</option><option value="six_plus_months">More than 6 months</option><option value="exploring">Just exploring</option></select></label>
+            {!solarZero && <label className="font-medium">When are you considering this?<select className={field} value={form.timeframe} onChange={e=>update('timeframe',e.target.value)}><option value="">Choose one (optional)</option><option value="now">Right now / as soon as possible</option><option value="within_month">Within a month</option><option value="soon">1–3 months</option><option value="three_to_six_months">3–6 months</option><option value="six_plus_months">More than 6 months</option><option value="exploring">Just exploring</option></select></label>}
           </div>
           {!solarZero && <><label className="block font-medium">What matters most?<select className={field} value={form.goal} onChange={e=>update('goal',e.target.value)}><option value="">Choose one (optional)</option><option value="outage_backup">Keep essential items running in an outage</option><option value="evening_usage">Use stored energy in the evening</option><option value="new_system">Replace or add a solar system</option><option value="compare_options">Understand my options and costs</option></select></label>
           <div><label className="block font-medium">How would you like to pay for {interest==='battery'?'your battery system':interest==='solar_battery'?'your solar + battery system':interest==='solar'?'your solar panel system':'your system'}?<select className={field} value={form.payment} onChange={e=>update('payment',e.target.value)}><option value="">Help me compare</option><option value="leasing">Explore a lease</option><option value="financing">Finance a purchase</option><option value="cash">Pay in cash</option></select></label><p className="text-sm text-slate-500 mt-2">Tell us your preference. We’ll confirm which payment options are available for your project.</p></div></>}
-        </div> : <div className="space-y-5">
+        </div>}
+        {(solarZero || step === 2) && <div className={solarZero ? "mt-5 space-y-5" : "space-y-5"}>
           <div className="grid sm:grid-cols-2 gap-5">
             <label className="font-medium">First name <span aria-hidden="true" className="text-red-700">*</span><input className={field} required pattern=".*\S.*" title="Enter your first name." autoComplete="given-name" value={form.firstName} onChange={e=>update('firstName',e.target.value)}/></label>
             <label className="font-medium">Last name <span aria-hidden="true" className="text-red-700">*</span><input className={field} required pattern=".*\S.*" title="Enter your last name." autoComplete="family-name" value={form.lastName} onChange={e=>update('lastName',e.target.value)}/></label>
@@ -112,7 +113,7 @@ export default function ProjectStart({embedded = false, defaultInterest = '', so
               <label className="font-medium">ZIP code <span aria-hidden="true" className="text-red-700">*</span><input className={field} required inputMode="numeric" pattern="[0-9]{5}" maxLength={5} autoComplete="postal-code" value={form.zip} onChange={e=>update('zip',e.target.value)}/></label>
             </div>
           </fieldset>
-          <label className="block font-medium">Typical monthly electric bill (optional)<input className={field} inputMode="numeric" type="number" min="0" max="9999" placeholder="Dollar amount" value={form.bill} onChange={e=>update('bill',e.target.value)}/></label>
+            {!solarZero && <label className="block font-medium">Typical monthly electric bill (optional)<input className={field} inputMode="numeric" type="number" min="0" max="9999" placeholder="Dollar amount" value={form.bill} onChange={e=>update('bill',e.target.value)}/></label>}
           <p className="text-sm text-slate-600">Pell Solar will contact you about this request. You can choose these optional automated updates:</p>
           <label className="flex gap-3 text-sm"><input type="checkbox" checked={form.smsConsent} onChange={e=>update('smsConsent',e.target.checked)}/><span>I agree to receive text messages from Pell Solar about my project. Reply STOP to opt out. Message and data rates may apply.</span></label>
           <label className="flex gap-3 text-sm"><input type="checkbox" checked={form.automatedCallConsent} onChange={e=>update('automatedCallConsent',e.target.checked)}/><span>I agree to receive automated or AI-assisted phone calls from Pell Solar about this request at the number above.</span></label>
@@ -122,7 +123,7 @@ export default function ProjectStart({embedded = false, defaultInterest = '', so
         <FormVerification value={form.companyWebsite} onChange={v=>update('companyWebsite',v)}/>
         <InvisibleTurnstile siteKey={security.data?.siteKey} onToken={onToken}/>
         {submission.error && form.companyWebsite.trim() ? <VerificationRetry clear={()=>{update('companyWebsite','');submission.reset();}}/> : submission.error && <p role="alert" className="text-red-700 my-4">We couldn’t save your request. Please try again or call us. Your information is still here.</p>}
-        <div className="flex gap-4 items-center mt-7">{step===2 && <button type="button" className="underline" onClick={()=>setStep(1)}>Back</button>}<button type="submit" disabled={submission.isPending || (step===2 && Boolean(security.data?.siteKey) && !token)} className="rounded-xl bg-[#FED44D] px-7 py-4 font-extrabold text-[#0B1D51] disabled:opacity-50">{submission.isPending?'Saving your request…':step===1?'Next: address & contact':solarZero?'Request a Solar Zero call':'Request my estimate'}</button></div>
+        <div className="flex gap-4 items-center mt-7">{step===2 && <button type="button" className="underline" onClick={()=>setStep(1)}>Back</button>}<button type="submit" disabled={submission.isPending || ((solarZero || step===2) && Boolean(security.data?.siteKey) && !token)} className="rounded-xl bg-[#FED44D] px-7 py-4 font-extrabold text-[#0B1D51] disabled:opacity-50">{submission.isPending?'Saving your request…':solarZero?'Send my Solar Zero request':step===1?'Next: address & contact':'Request my estimate'}</button></div>
         <p className="mt-4 text-xs text-slate-500">No obligation. Equipment and pricing depend on your home, utility and project scope.</p>
       </form>
     </div>

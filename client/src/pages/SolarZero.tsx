@@ -55,7 +55,7 @@ export default function SolarZero() {
                   className="inline-flex gap-3 items-center rounded-xl px-5 py-4 font-bold bg-[#FED44D] text-[#0B1D51] hover:bg-yellow-300"
                   href="#consultation"
                 >
-                  Talk to Pell Solar <ArrowRight size={19} />
+                  Request a Solar Zero call <ArrowRight size={19} />
                 </a>
                 <a
                   className="inline-flex gap-2 items-center font-bold hover:underline"
@@ -68,13 +68,105 @@ export default function SolarZero() {
                 Subject to approval. Utility bills still apply.
               </p>
             </div>
-            <img
-              className="rounded-[2rem] w-full"
-              width="680"
-              height="530"
-              src="/marketing/solar-zero.svg"
-              alt="Illustration of a California home with solar panels and a wall-mounted battery at sunset"
-            />
+            <div
+              style={{
+                background:
+                  "radial-gradient(ellipse, #315887 0%, transparent 70%)",
+              }}
+            >
+              <img
+                className="w-full drop-shadow-2xl"
+                width="1536"
+                height="1024"
+                src="/manus-storage/powerwall3-solar-meter_c7511143.png"
+                alt="Tesla Powerwall 3 with solar panels and an electricity meter"
+              />
+            </div>
+          </div>
+        </section>
+        <section className="bg-[#eff8f4]" aria-labelledby="savings-title">
+          <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
+            <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+              <div>
+                <p className="text-sm font-bold uppercase tracking-widest text-emerald-800">
+                  An example for one home
+                </p>
+                <h2
+                  id="savings-title"
+                  className="mt-3 text-3xl sm:text-4xl tracking-tight font-extrabold"
+                >
+                  What if you invested the difference?
+                </h2>
+                <p className="mt-5 leading-relaxed text-slate-700">
+                  Imagine your electric bill drops from $351 to $49 a month.
+                  That leaves{" "}
+                  <strong className="text-emerald-800">$302 a month</strong> you
+                  could set aside instead of sending it to the utility.
+                </p>
+                <p className="mt-4 leading-relaxed text-slate-700">
+                  If you invested those savings each month, the account could
+                  grow enough to cover your Solar Zero payoff and leave money
+                  for you. You choose what to do with the savings.
+                </p>
+                <a
+                  className="inline-flex items-center gap-2 font-bold mt-5 underline underline-offset-4"
+                  href="#consultation"
+                >
+                  Ask us to run my numbers <ArrowRight size={17} />
+                </a>
+              </div>
+              <div className="rounded-3xl bg-white shadow-sm p-6 sm:p-8">
+                <h3 className="text-xl font-bold">Example after 15 years</h3>
+                <p className="mt-2 text-sm text-slate-600">
+                  Assumes 5% annual investment growth and 1% annual home
+                  appreciation.
+                </p>
+                <dl className="mt-6 space-y-3 tabular-nums">
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>Account balance</dt>
+                    <dd className="font-bold">$79,977</dd>
+                  </div>
+                  <div className="flex flex-wrap justify-between gap-2">
+                    <dt>Solar Zero payoff</dt>
+                    <dd className="font-bold">− $75,437</dd>
+                  </div>
+                  <div className="border-t pt-4 border-emerald-200 text-emerald-800">
+                    <dt className="font-semibold">
+                      Left after payoff, before taxes and fees
+                    </dt>
+                    <dd className="text-4xl font-extrabold mt-1">$4,540</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <p className="mt-7 leading-relaxed text-slate-700">
+              <strong>What could change?</strong> Investments can lose value,
+              bill savings can vary and a faster rise in home value increases
+              your payoff. If the account falls short, you still owe the
+              difference.
+            </p>
+            <details className="mt-3">
+              <summary className="cursor-pointer font-semibold">
+                How we calculated this example
+              </summary>
+              <p className="mt-2 text-sm leading-relaxed">
+                We assumed a $650,000 appraisal, $48,889 provided by Solar Zero
+                and a $302 deposit at the end of each month for 15 years. The
+                deposits total $54,360. We assumed a 5% effective annual return,
+                compounded monthly, with no withdrawals, fees or taxes. We
+                subtracted the adjusted starting value of $617,500 and the
+                $48,889 provided from the estimated home value at year 15. The
+                payoff includes the original $48,889 plus about 30.09% of the
+                remaining gain. With no investment growth, those deposits would
+                fall about $21,077 short of the same payoff.
+              </p>
+            </details>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              Example only. Not a promise and not financial advice. The lender’s
+              appraisal sets the real starting home value, and the lender’s
+              final documents set the real numbers. Talk to your own financial
+              advisor.
+            </p>
           </div>
         </section>
         <section className="max-w-6xl mx-auto px-6 py-14 md:py-20">

@@ -74,7 +74,7 @@ const cityNames: Record<string, string> = {
   "azusa-ca": "Azusa",
 };
 
-const pageMeta: Record<string, Pick<SeoMeta, "title" | "description" | "canonicalPath">> = {
+const pageMeta: Record<string, Pick<SeoMeta, "title" | "description" | "canonicalPath" | "ogImage">> = {
   "/": {
     title: "Solar & Battery Installation, Southern California & Idaho | Pell Solar",
     description:
@@ -85,6 +85,7 @@ const pageMeta: Record<string, Pick<SeoMeta, "title" | "description" | "canonica
     title: "Solar Zero for California Homeowners | Pell Solar",
     description: "Explore solar and battery storage with no monthly system payment. Learn how the home equity agreement works and talk to Pell Solar about your California home.",
     canonicalPath: "/solar-zero",
+    ogImage: "/manus-storage/powerwall3-solar-meter_c7511143.png",
   },
   "/home-energy": {
     title: "Solar & Tesla Powerwall 3 | Pell Solar",
@@ -304,7 +305,7 @@ export function getSeoMeta(urlOrPath: string): SeoMeta {
   };
   const canonicalPath = canonicalAliases[path] ?? path;
   const meta = pageMeta[canonicalPath];
-  if (meta) return { ...meta, canonicalPath: canonicalPath, ogImage: OG_IMAGE };
+  if (meta) return { ...meta, canonicalPath: canonicalPath, ogImage: meta.ogImage ?? OG_IMAGE };
 
   return { title: `Page Not Found | ${SITE_NAME}`, description: DEFAULT_DESCRIPTION, notFound: true };
 }
