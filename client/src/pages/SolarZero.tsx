@@ -68,20 +68,13 @@ export default function SolarZero() {
                 Subject to approval. Utility bills still apply.
               </p>
             </div>
-            <div
-              style={{
-                background:
-                  "radial-gradient(ellipse, #315887 0%, transparent 70%)",
-              }}
-            >
-              <img
-                className="w-full drop-shadow-2xl"
-                width="1536"
-                height="1024"
-                src="/manus-storage/powerwall3-solar-meter_c7511143.png"
-                alt="Tesla Powerwall 3 with solar panels and an electricity meter"
-              />
-            </div>
+            <img
+              className="order-first lg:order-last w-full rounded-2xl shadow-xl"
+              width="1680"
+              height="938"
+              src="/marketing/solar-zero-california-house.jpg"
+              alt="California home with rooftop solar, a white Tesla in the driveway and a battery and meter beside the garage"
+            />
           </div>
         </section>
         <section className="bg-[#eff8f4]" aria-labelledby="savings-title">

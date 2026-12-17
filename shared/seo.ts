@@ -85,7 +85,7 @@ const pageMeta: Record<string, Pick<SeoMeta, "title" | "description" | "canonica
     title: "Solar Zero for California Homeowners | Pell Solar",
     description: "Explore solar and battery storage with no monthly system payment. Learn how the home equity agreement works and talk to Pell Solar about your California home.",
     canonicalPath: "/solar-zero",
-    ogImage: "/manus-storage/powerwall3-solar-meter_c7511143.png",
+    ogImage: "/marketing/solar-zero-california-house.jpg",
   },
   "/home-energy": {
     title: "Solar & Tesla Powerwall 3 | Pell Solar",
