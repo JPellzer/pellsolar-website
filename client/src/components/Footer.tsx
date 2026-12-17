@@ -63,6 +63,7 @@ export default function Footer() {
                 { href: "/nem-3", label: "NEM 3.0" },
                 { href: "/solar-panel-systems", label: "Solar Systems" },
                 { href: "/tesla-powerwall", label: "Tesla Powerwall" },
+                { href: "/solar-zero", label: "Solar Zero (CA)" },
                 { href: "/solar-lease", label: "Leasing" },
                 { href: "/reviews", label: "Reviews" },
                 { href: "/get-quote", label: "Get a Free Quote" },
