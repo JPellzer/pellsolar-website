@@ -114,9 +114,9 @@ export default function ProjectStart({embedded = false, defaultInterest = '', so
             </div>
           </fieldset>
             {!solarZero && <label className="block font-medium">Typical monthly electric bill (optional)<input className={field} inputMode="numeric" type="number" min="0" max="9999" placeholder="Dollar amount" value={form.bill} onChange={e=>update('bill',e.target.value)}/></label>}
-          <p className="text-sm text-slate-600">Pell Solar will contact you about this request. You can choose these optional automated updates:</p>
+          <p className="text-sm text-slate-600">{solarZero ? "Text messages are optional. You can request a call without checking either box." : "Pell Solar will contact you about this request. You can choose these optional automated updates:"}</p>
           <label className="flex gap-3 text-sm"><input type="checkbox" checked={form.smsConsent} onChange={e=>update('smsConsent',e.target.checked)}/><span>I agree to receive text messages from Pell Solar about my project. Reply STOP to opt out. Message and data rates may apply.</span></label>
-          <label className="flex gap-3 text-sm"><input type="checkbox" checked={form.automatedCallConsent} onChange={e=>update('automatedCallConsent',e.target.checked)}/><span>I agree to receive automated or AI-assisted phone calls from Pell Solar about this request at the number above.</span></label>
+          {!solarZero && <label className="flex gap-3 text-sm"><input type="checkbox" checked={form.automatedCallConsent} onChange={e=>update('automatedCallConsent',e.target.checked)}/><span>I agree to receive automated or AI-assisted phone calls from Pell Solar about this request at the number above.</span></label>}
           <MarketingTextConsent id="quote-marketing-texts" checked={form.marketingSmsConsent} onChange={v=>update('marketingSmsConsent',v)}/>
           <p className="text-xs text-slate-500">All of these choices are optional and are not required for a quote or purchase. <Link className="underline" href="/terms">Terms</Link> · <Link className="underline" href="/privacy-policy">Privacy policy</Link></p>
         </div>}
