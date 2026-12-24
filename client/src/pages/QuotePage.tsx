@@ -11,6 +11,10 @@ import Footer from "@/components/Footer";
 import AddressAutocomplete from "@/components/AddressAutocomplete";
 import { isInServiceArea, getServiceAreaLabel } from "@/lib/serviceArea";
 import { captureAttribution, deriveLeadSource, hasAttribution } from "@shared/attribution";
+import { isUsPhone } from "@shared/contactValidation";
+import { customerSubmitError, ONE_PHONE_MESSAGE } from "@/lib/submitError";
+
+const GENERIC_SUBMIT_ERROR = "Something went wrong. Please try again or call us at (714) 455-3401.";
 
 const HERO_IMG = "/manus-storage/solar-home-main-v2_0ad97127.jpg";
 const LOGO_URL = "/manus-storage/pell-logo-yellow_77e86543.png";
@@ -374,6 +378,8 @@ export default function QuotePage() {
     honeypot: "",
   });
   const [formLoadedAt] = useState(Date.now());
+  const [phoneError, setPhoneError] = useState("");
+  const phoneRef = useRef<HTMLInputElement>(null);
 
   const createLead = trpc.leads.create.useMutation({
     onSuccess: (data, variables) => {
@@ -396,7 +402,9 @@ export default function QuotePage() {
       } else if (msg === "Something went wrong, please try again.") {
         toast.error("Something went wrong, please try again.");
       } else {
-        toast.error("Something went wrong. Please try again or call us at (714) 455-3401.");
+        // A filled hidden field already shows its own "clear it and resubmit" notice above the button.
+        const hiddenFieldFilled = Boolean(form.companyWebsite.trim() || form.honeypot.trim());
+        toast.error(hiddenFieldFilled ? GENERIC_SUBMIT_ERROR : customerSubmitError(err, GENERIC_SUBMIT_ERROR));
       }
     },
   });
@@ -453,6 +461,14 @@ export default function QuotePage() {
   };
 
   const handleSubmit = async () => {
+    // Phone is required on this form; the button stays disabled while it is blank.
+    if (!isUsPhone(form.phone)) {
+      setPhoneError(ONE_PHONE_MESSAGE);
+      toast.error(ONE_PHONE_MESSAGE);
+      setStep(9); // the phone box is on the contact step
+      phoneRef.current?.focus();
+      return;
+    }
     const attribution = captureAttribution(search);
     const source = deriveLeadSource("quote", attribution);
     let billKey = form.billFileKey, billUrl = form.billFileUrl, billName = form.billFileName;
@@ -1004,10 +1020,12 @@ export default function QuotePage() {
                           onFocus={e => (e.target.style.borderColor = "#2BABE2")} onBlur={e => (e.target.style.borderColor = "#e0e0e0")} />
                       </div>
                       <div style={{ marginBottom: "12px" }}>
-                        <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#444", marginBottom: "5px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Phone Number *</label>
-                        <input type="tel" value={form.phone} onChange={e => update({ phone: e.target.value })} placeholder="(714) 555-0100"
-                          style={{ width: "100%", padding: "11px 14px", border: "2px solid #e0e0e0", borderRadius: "10px", background: "#f9fafb", fontSize: "14px", outline: "none", boxSizing: "border-box" }}
+                        <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#444", marginBottom: "5px", textTransform: "uppercase", letterSpacing: "0.5px" }} htmlFor="quote-phone">Phone Number *</label>
+                        <input ref={phoneRef} id="quote-phone" type="tel" value={form.phone} onChange={e => { update({ phone: e.target.value }); setPhoneError(""); }} placeholder="(714) 555-0100"
+                          aria-invalid={phoneError ? true : undefined} aria-describedby={phoneError ? "quote-phone-error" : undefined}
+                          style={{ width: "100%", padding: "11px 14px", border: "2px solid #e0e0e0", borderRadius: "10px", background: "#f9fafb", fontSize: "14px", outline: "none", boxSizing: "border-box", boxShadow: phoneError ? "0 0 0 2px #dc2626" : undefined }}
                           onFocus={e => (e.target.style.borderColor = "#2BABE2")} onBlur={e => (e.target.style.borderColor = "#e0e0e0")} />
+                        {phoneError && <p id="quote-phone-error" role="alert" style={{ margin: "6px 0 0", fontSize: "13px", fontWeight: 600, color: "#dc2626" }}>{phoneError}</p>}
                       </div>
                       <div style={{ marginBottom: "12px" }}>
                         <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#444", marginBottom: "5px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Home Address</label>

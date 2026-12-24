@@ -9,19 +9,9 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import AddressAutocomplete from "@/components/AddressAutocomplete";
 import { isUsPhone } from "@shared/contactValidation";
+import { customerSubmitError, ONE_PHONE_MESSAGE } from "@/lib/submitError";
 
 const GENERIC_SUBMIT_ERROR = "Something went wrong. Please try again or call us directly.";
-const ONE_PHONE_MESSAGE = "Please enter one 10-digit phone number, including the area code.";
-
-// Show the server's own words only for a plain rejection the customer can act on.
-// Raw validation output and internal failures keep the generic message.
-export function customerSubmitError(error: { message?: unknown; data?: { code?: string } | null }): string {
-  const code = error.data?.code;
-  if (code !== "BAD_REQUEST" && code !== "TOO_MANY_REQUESTS") return GENERIC_SUBMIT_ERROR;
-  const message = typeof error.message === "string" ? error.message.trim() : "";
-  const plainSentence = message.length <= 200 && /^[A-Z][A-Za-z0-9 ,.'’()-]*[.!?]$/.test(message);
-  return plainSentence ? message : GENERIC_SUBMIT_ERROR;
-}
 
 const HERO_IMG = "/manus-storage/solar-home-main-v2_0ad97127.jpg";
 
@@ -94,7 +84,7 @@ export default function SolarRepair() {
       }
     },
     // A filled hidden field already shows its own "clear it and resubmit" notice below.
-    onError: (error) => toast.error(contact.honeypot.trim() ? GENERIC_SUBMIT_ERROR : customerSubmitError(error)),
+    onError: (error) => toast.error(contact.honeypot.trim() ? GENERIC_SUBMIT_ERROR : customerSubmitError(error, GENERIC_SUBMIT_ERROR)),
   });
   const isSubmitting = submitCall.isPending;
 
