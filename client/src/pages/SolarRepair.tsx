@@ -8,6 +8,20 @@ import Footer from "@/components/Footer";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import AddressAutocomplete from "@/components/AddressAutocomplete";
+import { isUsPhone } from "@shared/contactValidation";
+
+const GENERIC_SUBMIT_ERROR = "Something went wrong. Please try again or call us directly.";
+const ONE_PHONE_MESSAGE = "Please enter one 10-digit phone number, including the area code.";
+
+// Show the server's own words only for a plain rejection the customer can act on.
+// Raw validation output and internal failures keep the generic message.
+export function customerSubmitError(error: { message?: unknown; data?: { code?: string } | null }): string {
+  const code = error.data?.code;
+  if (code !== "BAD_REQUEST" && code !== "TOO_MANY_REQUESTS") return GENERIC_SUBMIT_ERROR;
+  const message = typeof error.message === "string" ? error.message.trim() : "";
+  const plainSentence = message.length <= 200 && /^[A-Z][A-Za-z0-9 ,.'’()-]*[.!?]$/.test(message);
+  return plainSentence ? message : GENERIC_SUBMIT_ERROR;
+}
 
 const HERO_IMG = "/manus-storage/solar-home-main-v2_0ad97127.jpg";
 
@@ -55,6 +69,8 @@ export default function SolarRepair() {
 
   // Contact form (only for "I still need help" flow)
   const [contact, setContact] = useState({ lastName: "", phone: "", address: "", honeypot: "" });
+  const [phoneError, setPhoneError] = useState("");
+  const phoneRef = useRef<HTMLInputElement>(null);
   const [formLoadedAt] = useState(Date.now());
   const [smsConsent, setSmsConsent] = useState(false);
   const [marketingSmsConsent, setMarketingSmsConsent] = useState(false);
@@ -77,7 +93,8 @@ export default function SolarRepair() {
         setStep("done");
       }
     },
-    onError: () => toast.error("Something went wrong. Please try again or call us directly."),
+    // A filled hidden field already shows its own "clear it and resubmit" notice below.
+    onError: (error) => toast.error(contact.honeypot.trim() ? GENERIC_SUBMIT_ERROR : customerSubmitError(error)),
   });
   const isSubmitting = submitCall.isPending;
 
@@ -237,6 +254,12 @@ export default function SolarRepair() {
     }
     if (!contact.phone.trim()) {
       toast.error("Please enter a phone number.");
+      return;
+    }
+    if (!isUsPhone(contact.phone)) {
+      setPhoneError(ONE_PHONE_MESSAGE);
+      toast.error(ONE_PHONE_MESSAGE);
+      phoneRef.current?.focus();
       return;
     }
     submitCall.mutate({
@@ -767,8 +790,9 @@ export default function SolarRepair() {
                         <input type="text" placeholder="Smith" value={contact.lastName} onChange={e => setContact(c => ({ ...c, lastName: e.target.value }))} className={inputCls} required />
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-1">Phone Number <span className="text-red-500">*</span></label>
-                        <input type="tel" placeholder="(714) 555-0100" value={contact.phone} onChange={e => setContact(c => ({ ...c, phone: e.target.value }))} className={inputCls} required />
+                        <label htmlFor="service-phone" className="block text-sm font-semibold text-gray-700 mb-1">Phone Number <span className="text-red-500">*</span></label>
+                        <input ref={phoneRef} id="service-phone" type="tel" placeholder="(714) 555-0100" value={contact.phone} onChange={e => { setContact(c => ({ ...c, phone: e.target.value })); setPhoneError(""); }} className={phoneError ? inputCls.replace("border-gray-300", "border-red-500").replace("focus:ring-[#2BABE2]", "focus:ring-red-500") : inputCls} aria-invalid={phoneError ? true : undefined} aria-describedby={phoneError ? "service-phone-error" : undefined} required />
+                        {phoneError && <p id="service-phone-error" role="alert" className="mt-1 text-sm font-semibold text-red-600">{phoneError}</p>}
                       </div>
                     </div>
                     <div>
